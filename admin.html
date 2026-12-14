@@ -197,7 +197,14 @@
             <p style="font-size: 9px; color: #6b7280; margin: 2px 0 0 0;">Cours actuels</p>
             <span id="badge-live-count" class="hidden chip" style="position: absolute; top: 10px; right: 10px; background: #dc2626; color: white; font-weight: 800; min-width: 20px; height: 20px; display: flex; align-items: center; justify-content: center; border-radius: 50%; font-size: 10px;">0</span>
         </button>
-
+<!-- Test Bilan Parent -->
+        <button onclick="testerBilanParent()" class="card-pro" style="display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between; padding: 16px; border-radius: 24px; cursor: pointer; text-align: left; background: linear-gradient(145deg, #ffffff, #f8fafc); border: none; box-shadow: 0 4px 20px rgba(0,0,0,0.03); transition: transform 0.2s, box-shadow 0.2s;" onmouseover="this.style.transform='translateY(-4px)'; this.style.boxShadow='0 8px 25px rgba(0,0,0,0.08)'" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 4px 20px rgba(0,0,0,0.03)'">
+            <div style="width: 48px; height: 48px; background: linear-gradient(135deg, #fdf4ff, #fae8ff); color: #c026d3; border-radius: 16px; display: flex; align-items: center; justify-content: center; font-size: 24px; margin-bottom: 12px;">📊</div>
+            <div>
+                <p style="font-size: 13px; font-weight: 800; color: #1f2937; margin: 0;">Test Bilan</p>
+                <p style="font-size: 10px; color: #6b7280; margin: 2px 0 0 0;">Envoyer aux parents</p>
+            </div>
+        </button>
         <!-- Générateur -->
         <button onclick="afficherGenerateurEmploi()" class="card-pro" style="display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 16px 10px; border-radius: 20px; cursor: pointer; transition: transform 0.2s; text-align: center;">
             <div style="width: 48px; height: 48px; background: #eef2ff; color: #4f46e5; border-radius: 16px; display: flex; align-items: center; justify-content: center; font-size: 24px; margin-bottom: 10px;">🤖</div>
@@ -7640,6 +7647,21 @@ function retourFicheEleve() {
 
             conteneur.innerHTML = html;
             window.scrollTo(0, 0);
+        }
+
+async function testerBilanParent() {
+            toast.info("Génération du bilan en cours...");
+            try {
+                // On appelle send-push (qui marche !) avec l'action spéciale 'bilan_hebdomadaire'
+                const { data, error } = await supabaseClient.functions.invoke('send-push', {
+                    body: { action: 'bilan_hebdomadaire' }
+                });
+
+                if (error) throw error;
+                toast.success("Bilan envoyé à " + data.messagesEnvoyes + " parent(s) !");
+            } catch (err) {
+                alert("Erreur : " + err.message);
+            }
         }
         async function seDeconnecter() { 
     await supabaseClient.auth.signOut(); // Détruit le JWT de manière sécurisée

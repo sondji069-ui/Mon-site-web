@@ -69,7 +69,18 @@
                     </div>
                 </div>
             </div>
-
+<!-- Bandeau Annonces Défilantes -->
+<div id="bandeau-annonces-marquee" class="hidden" style="background: #F59E0B; color: white; padding: 6px 0; font-size: 11px; font-weight: 700; overflow: hidden; white-space: nowrap; border-bottom: 1px solid #D97706; position: relative;">
+    <div id="annonce-defilante" style="display: inline-block; padding-left: 100%; animation: defilement 20s linear infinite;">
+        Chargement des annonces...
+    </div>
+</div>
+<style>
+    @keyframes defilement {
+        0% { transform: translateX(0); }
+        100% { transform: translateX(-100%); }
+    }
+</style>
             <div class="flex-1 overflow-y-auto -mt-4 pt-6 px-4 pb-6">
                 <div id="view-accueil" class="hidden">
                     
@@ -1718,7 +1729,18 @@ function dessinerCourbeSVG(data, conteneur) {
 
             await socialChargerFeed('feed-liste');
         }
-
+async function chargerDerniereAnnonceDefilante() {
+            // On récupère la toute dernière annonce
+            var res = await supabaseClient.from('annonces').select('titre').eq('ecole_id', monEcoleId).order('date_publication', { ascending: false }).limit(1).maybeSingle();
+            
+            var bandeau = document.getElementById('bandeau-annonces-marquee');
+            var texte = document.getElementById('annonce-defilante');
+            
+            if (res.data && res.data.titre) {
+                bandeau.classList.remove('hidden');
+                texte.innerText = "📢 DERNIÈRE ANNONCE : " + res.data.titre + " • Cliquez sur 'Annonces' pour en savoir plus.";
+            }
+        }
         async function seDeconnecter() { 
     await supabaseClient.auth.signOut(); // Détruit le JWT de manière sécurisée
     sessionStorage.removeItem('eduLinkUser'); 
