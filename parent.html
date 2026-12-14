@@ -69,18 +69,7 @@
                     </div>
                 </div>
             </div>
-<!-- Bandeau Annonces Défilantes -->
-<div id="bandeau-annonces-marquee" class="hidden" style="background: #F59E0B; color: white; padding: 6px 0; font-size: 11px; font-weight: 700; overflow: hidden; white-space: nowrap; border-bottom: 1px solid #D97706; position: relative;">
-    <div id="annonce-defilante" style="display: inline-block; padding-left: 100%; animation: defilement 20s linear infinite;">
-        Chargement des annonces...
-    </div>
-</div>
-<style>
-    @keyframes defilement {
-        0% { transform: translateX(0); }
-        100% { transform: translateX(-100%); }
-    }
-</style>
+
             <div class="flex-1 overflow-y-auto -mt-4 pt-6 px-4 pb-6">
                 <div id="view-accueil" class="hidden">
                     
@@ -172,14 +161,7 @@
 
     <!-- NOUVELLE GRILLE BENTO (PARENT) -->
     <div class="grid grid-cols-2 md:grid-cols-3 gap-3 mb-6 anim-up delay-4">
-<!-- Bouton Payer -->
-        <button onclick="ouvrirModalPaiement()" class="card-pro" style="display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between; padding: 16px; border-radius: 24px; cursor: pointer; text-align: left; background: linear-gradient(145deg, #ffffff, #f8fafc); border: none; box-shadow: 0 4px 20px rgba(0,0,0,0.03); transition: transform 0.2s, box-shadow 0.2s;" onmouseover="this.style.transform='translateY(-4px)'; this.style.boxShadow='0 8px 25px rgba(0,0,0,0.08)'" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 4px 20px rgba(0,0,0,0.03)'">
-            <div style="width: 48px; height: 48px; background: linear-gradient(135deg, #dcfce7, #bbf7d0); color: #16a34a; border-radius: 16px; display: flex; align-items: center; justify-content: center; font-size: 24px; margin-bottom: 12px;">💳</div>
-            <div>
-                <p style="font-size: 13px; font-weight: 800; color: #1f2937; margin: 0;">Payer l'école</p>
-                <p style="font-size: 10px; color: #6b7280; margin: 2px 0 0 0;">Wave, OM, Espèces</p>
-            </div>
-        </button>        
+        
         <!-- Réseau social -->
         <button onclick="afficherReseau()" class="card-pro" style="display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between; padding: 16px; border-radius: 24px; cursor: pointer; text-align: left; background: linear-gradient(145deg, #ffffff, #f8fafc); border: none; box-shadow: 0 4px 20px rgba(0,0,0,0.03); transition: transform 0.2s, box-shadow 0.2s;" onmouseover="this.style.transform='translateY(-4px)'; this.style.boxShadow='0 8px 25px rgba(0,0,0,0.08)'" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 4px 20px rgba(0,0,0,0.03)'">
             <div style="width: 48px; height: 48px; background: linear-gradient(135deg, #fce7f3, #fbcfe8); color: #db2777; border-radius: 16px; display: flex; align-items: center; justify-content: center; font-size: 24px; margin-bottom: 12px;">📱</div>
@@ -285,8 +267,8 @@
                     <h1 class="text-lg font-bold text-gray-800 mb-2">🏆 Badges de mes enfants</h1>
                     <p class="text-xs text-gray-500 mb-3">Récompenses obtenues par vos enfants.</p>
                     <div class="grid grid-cols-2 gap-2 mb-4">
-                        <button id="tab-badges-s1" onclick="changerSemestreBadgesParent(1)" class="py-2 rounded-xl font-bold text-xs bg-edu-blue text-white">Semestre 1</button>
-                        <button id="tab-badges-s2" onclick="changerSemestreBadgesParent(2)" class="py-2 rounded-xl font-bold text-xs bg-gray-100 text-gray-600">Semestre 2</button>
+                        <button id="tab-badges-s1" onclick="changerTrimestreBadgesParent(1)" class="py-2 rounded-xl font-bold text-xs bg-edu-blue text-white">Semestre 1</button>
+                        <button id="tab-badges-s2" onclick="changerTrimestreBadgesParent(2)" class="py-2 rounded-xl font-bold text-xs bg-gray-100 text-gray-600">Semestre 2</button>
                     </div>
                     <div id="liste-badges-enfants" class="space-y-3"></div>
                 </div>
@@ -328,8 +310,8 @@
                     <button onclick="retourAccueil()" class="text-2xl mb-3">⬅️</button>
                     <h1 class="text-lg font-bold text-gray-800 mb-3">📄 Bulletin</h1>
                     <div class="grid grid-cols-2 gap-2 mb-4">
-                        <button id="tab-s1" onclick="changerSemestre(1)" class="py-2 rounded-xl font-bold text-xs bg-edu-blue text-white">Semestre 1</button>
-                        <button id="tab-s2" onclick="changerSemestre(2)" class="py-2 rounded-xl font-bold text-xs bg-gray-100 text-gray-600">Semestre 2</button>
+                        <button id="tab-t1" onclick="changerTrimestre(1)" class="py-2 rounded-xl font-bold text-xs bg-edu-blue text-white">Semestre 1</button>
+                        <button id="tab-t2" onclick="changerTrimestre(2)" class="py-2 rounded-xl font-bold text-xs bg-gray-100 text-gray-600">Semestre 2</button>
                     </div>
                     <div id="contenu-bulletin"></div>
                 </div>
@@ -494,11 +476,11 @@
                 + '<div style="background:#004AAD;padding:8px;text-align:center;"><p style="color:white;font-size:9px;margin:0;">Document officiel - EDU-LINK</p></div></div>';
         }
 
-        var sessionUser = localStorage.getItem('eduLinkUser')
+        var sessionUser = sessionStorage.getItem('eduLinkUser');
         if (!sessionUser) { window.location.href = 'index.html'; }
         var parsedUser = JSON.parse(sessionUser);
         var currentUser = null, monEcoleId = null, listeEnfants = [];
-        var semestreActuel = 1, filtreAbsences = 'tout', toutesAbsences = [];
+        var trimestreActuel = 1, filtreAbsences = 'tout', toutesAbsences = [];
 // ═══════════ MÉMORISATION SCROLL ACCUEIL ═══════════
         var _dernierScrollAccueil = 0;
         window.addEventListener('scroll', function() {
@@ -510,7 +492,7 @@
 
         // ═══════════ FIN ═══════════
         var signatureEcole = null;
-        var semestreBadgesParent = 1;
+        var trimestreBadgesParent = 1;
 
         function afficherAvatarHeader() {
             var btn = document.getElementById('avatar-header');
@@ -813,7 +795,7 @@ function dessinerCourbeSVG(data, conteneur) {
             var total = 0;
             for (var i = 0; i < listeEnfants.length; i++) {
                 var enfant = listeEnfants[i];
-                var b = await calculerBadgesEleve(supabaseClient, enfant.id, enfant.classe_id, semestreBadgesParent);
+                var b = await calculerBadgesEleve(supabaseClient, enfant.id, enfant.classe_id, trimestreBadgesParent);
                 total += Object.keys(b).length;
             }
             if (total > 0) { badge.innerText = total; badge.classList.remove('hidden'); }
@@ -829,8 +811,8 @@ function dessinerCourbeSVG(data, conteneur) {
             window.scrollTo(0, 0);
         }
 
-        async function changerSemestreBadgesParent(t) {
-            semestreBadgesParent = t;
+        async function changerTrimestreBadgesParent(t) {
+            trimestreBadgesParent = t;
             majTabsBadgesParent();
             document.getElementById('liste-badges-enfants').innerHTML = skeleton.cartes(3);
             await chargerBadgesEnfants();
@@ -840,7 +822,7 @@ function dessinerCourbeSVG(data, conteneur) {
             [1, 2].forEach(function(i) {
                 var tab = document.getElementById('tab-badges-s' + i);
                 if (!tab) return;
-                if (i === semestreBadgesParent) tab.className = 'py-2 rounded-xl font-bold text-xs bg-edu-blue text-white';
+                if (i === trimestreBadgesParent) tab.className = 'py-2 rounded-xl font-bold text-xs bg-edu-blue text-white';
                 else tab.className = 'py-2 rounded-xl font-bold text-xs bg-gray-100 text-gray-600';
             });
         }
@@ -852,14 +834,14 @@ function dessinerCourbeSVG(data, conteneur) {
             var html = '';
             for (var i = 0; i < listeEnfants.length; i++) {
                 var enfant = listeEnfants[i];
-                var badges = await calculerBadgesEleve(supabaseClient, enfant.id, enfant.classe_id, semestreBadgesParent);
+                var badges = await calculerBadgesEleve(supabaseClient, enfant.id, enfant.classe_id, trimestreBadgesParent);
                 var obtenus = obtenirBadgesObtenus(badges);
                 var nb = obtenus.length;
                 var initiale = enfant.prenom.charAt(0).toUpperCase();
 
                 var badgesHtml = '';
                 if (nb === 0) {
-                    badgesHtml = '<p class="text-[10px] text-gray-400 italic">Aucun badge ce semestre</p>';
+                    badgesHtml = '<p class="text-[10px] text-gray-400 italic">Aucun badge ce trimestre</p>';
                 } else {
                     badgesHtml = '<div class="flex flex-wrap gap-2 mt-1">' + obtenus.map(function(b) {
                         return '<div class="flex flex-col items-center" style="min-width:44px;"><span class="text-2xl">' + b.emoji + '</span><span class="text-[8px] font-bold text-center leading-tight mt-0.5" style="color:' + b.couleur + ';">' + b.label + '</span></div>';
@@ -1193,11 +1175,11 @@ function dessinerCourbeSVG(data, conteneur) {
             document.getElementById('view-accueil').classList.add('hidden');
             document.getElementById('view-bulletin').classList.remove('hidden');
             document.getElementById('contenu-bulletin').innerHTML = skeleton.cartes(3);
-            semestreActuel = 1; await chargerBulletin();
+            trimestreActuel = 1; await chargerBulletin();
         }
 
-        async function changerSemestre(n) {
-            semestreActuel = n;
+        async function changerTrimestre(n) {
+            trimestreActuel = n;
             [1, 2].forEach(function(i) {
                 var tab = document.getElementById('tab-t' + i);
                 if (!tab) return;
@@ -1214,7 +1196,7 @@ function dessinerCourbeSVG(data, conteneur) {
             var enfant = listeEnfants.find(function(e) { return e.id == eleveId; });
             var resEl = await supabaseClient.from('eleves').select('*, classes(nom)').eq('id', eleveId).single();
             var eleve = resEl.data;
-            var resN = await supabaseClient.from('notes').select('matiere, note, coefficient, type_evaluation').eq('eleve_id', eleveId).eq('semestre', semestreActuel);
+            var resN = await supabaseClient.from('notes').select('matiere, note, coefficient, type_evaluation').eq('eleve_id', eleveId).eq('semestre', trimestreActuel);
 // Récupérer les absences
             var resAbs = await supabaseClient.from('absences').select('*').eq('eleve_id', eleveId);
             var mesAbsences = resAbs.data || [];
@@ -1228,7 +1210,7 @@ function dessinerCourbeSVG(data, conteneur) {
             var idsClasse = resElvClasse.data.map(function(e) { return e.id; });
             var monRang = '-';
             if (idsClasse.length > 0) {
-                var resNotesClasse = await supabaseClient.from('notes').select('eleve_id, note, coefficient').in('eleve_id', idsClasse).eq('semestre', semestreActuel);
+                var resNotesClasse = await supabaseClient.from('notes').select('eleve_id, note, coefficient').in('eleve_id', idsClasse).eq('semestre', trimestreActuel);
                 if (resNotesClasse.data && resNotesClasse.data.length > 0) {
                     var moyennes = {};
                     resNotesClasse.data.forEach(function(n) {
@@ -1247,7 +1229,7 @@ function dessinerCourbeSVG(data, conteneur) {
             var idsClasse = resElvClasse.data.map(function(e) { return e.id; });
             var moyClasse = 0;
             if (idsClasse.length > 0) {
-                var resNotesClasse = await supabaseClient.from('notes').select('note, coefficient').in('eleve_id', idsClasse).eq('semestre', semestreActuel);
+                var resNotesClasse = await supabaseClient.from('notes').select('note, coefficient').in('eleve_id', idsClasse).eq('semestre', trimestreActuel);
                 if (resNotesClasse.data && resNotesClasse.data.length > 0) {
                     var cPts = 0, cCfs = 0;
                     resNotesClasse.data.forEach(function(n) {
@@ -1347,7 +1329,7 @@ function dessinerCourbeSVG(data, conteneur) {
                 + '<p style="font-size: 13px; color: #64748b; margin: 6px 0 0 0; font-weight: 600;">' + ecoleNom + '</p>'
                 + '<div style="display: inline-block; margin-top: 14px; padding: 8px 24px; background: linear-gradient(135deg, #004AAD, #0066CC); color: white; border-radius: 8px;">'
                 + '<p style="font-size: 14px; font-weight: 800; margin: 0; letter-spacing: 1px;">BULLETIN SCOLAIRE</p>'
-                + '<p style="font-size: 11px; margin: 2px 0 0 0; opacity: 0.9;">Semestre ' + semestreActuel + ' • Année 2024-2025</p>'
+                + '<p style="font-size: 11px; margin: 2px 0 0 0; opacity: 0.9;">Semestre ' + trimestreActuel + ' • Année 2024-2025</p>'
                 + '</div>'
                 + '</div>'
 
@@ -1426,7 +1408,7 @@ function dessinerCourbeSVG(data, conteneur) {
                 + '</div>'
                 + '<button onclick="telechargerPDF()" id="btn-pdf" class="btn-float" style="background: linear-gradient(135deg, #004AAD, #1E40AF); margin-top: 16px;">'
                 + '<div class="btn-icon">📥</div>'
-                + '<div class="btn-content"><div class="btn-title">Télécharger en PDF</div><div class="btn-desc">Bulletin Semestre ' + semestreActuel + '</div></div>'
+                + '<div class="btn-content"><div class="btn-title">Télécharger en PDF</div><div class="btn-desc">Bulletin Semestre ' + trimestreActuel + '</div></div>'
                 + '<div class="btn-arrow">→</div>'
                 + '</button>'
                 + '<div id="message-pdf" class="text-center text-sm font-semibold mt-2"></div>';
@@ -1445,7 +1427,7 @@ function dessinerCourbeSVG(data, conteneur) {
                 var eleveId = document.getElementById('select-enfant-bulletin').value;
                 var enfant = listeEnfants.find(function(e) { return e.id == eleveId; });
                 var htmlInterne = document.getElementById('bulletin-pdf').outerHTML;
-                var nomFichier = 'Bulletin_T' + semestreActuel + '_' + enfant.prenom + '_' + enfant.nom + '.pdf';
+                var nomFichier = 'Bulletin_T' + trimestreActuel + '_' + enfant.prenom + '_' + enfant.nom + '.pdf';
 
                 iframe = document.createElement('iframe');
                 iframe.style.cssText = 'position:fixed;top:0;left:0;width:800px;height:1100px;opacity:0;pointer-events:none;z-index:-1;border:none;';
@@ -1509,28 +1491,13 @@ function dessinerCourbeSVG(data, conteneur) {
             var absencesFiltrees = toutesAbsences;
             if (filtreAbsences === 'justifiees') absencesFiltrees = toutesAbsences.filter(function(a) { return a.justifiee; });
             else if (filtreAbsences === 'non_justifiees') absencesFiltrees = toutesAbsences.filter(function(a) { return !a.justifiee; });
-            
             var html = '';
             if (absencesFiltrees.length === 0) html = '<p class="text-gray-500 text-center py-6">Aucune absence.</p>';
             else absencesFiltrees.forEach(function(a) {
+                var bgBadge = a.justifiee ? 'chip-success' : 'chip-danger';
+                var labelBadge = a.justifiee ? 'Justifiee' : 'Non justifiee';
                 var dateStr = new Date(a.date_absence).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
-                var badge = '';
-                var btnJustifier = '';
-
-                if (a.justifiee) {
-                    badge = '<span class="chip chip-success">Justifiée</span>';
-                } else if (a.statut_justification === 'en_attente') {
-                    badge = '<span class="chip chip-info">En attente</span>';
-                    btnJustifier = '<p class="text-[10px] text-blue-500 mt-2">Justificatif en cours d\'examen.</p>';
-                } else {
-                    badge = '<span class="chip chip-danger">Non justifiée</span>';
-                    btnJustifier = '<button onclick="ouvrirModalJustification(' + a.id + ')" class="mt-2 w-full bg-edu-blue text-white text-xs font-bold py-1.5 rounded-lg">Justifier cette absence</button>';
-                }
-
-                html += '<div class="bg-white p-4 rounded-2xl shadow-sm border border-gray-100 mb-2">';
-                html += '<div class="flex justify-between items-start mb-2"><div class="flex-1"><p class="text-sm font-bold text-gray-800">' + (a.matiere || 'Cours') + '</p><p class="text-[10px] text-gray-500">' + dateStr + '</p></div>' + badge + '</div>';
-                html += btnJustifier;
-                html += '</div>';
+                html += '<div class="bg-white p-4 rounded-2xl shadow-sm border border-gray-100"><div class="flex justify-between items-start mb-2"><div class="flex-1"><p class="text-sm font-bold text-gray-800">' + (a.matiere || 'Cours') + '</p><p class="text-[10px] text-gray-500">' + dateStr + '</p></div><span class="chip ' + bgBadge + '">' + labelBadge + '</span></div></div>';
             });
             document.getElementById('liste-absences').innerHTML = html;
         }
@@ -1751,213 +1718,13 @@ function dessinerCourbeSVG(data, conteneur) {
 
             await socialChargerFeed('feed-liste');
         }
-async function chargerDerniereAnnonceDefilante() {
-            // On récupère la toute dernière annonce
-            var res = await supabaseClient.from('annonces').select('titre').eq('ecole_id', monEcoleId).order('date_publication', { ascending: false }).limit(1).maybeSingle();
-            
-            var bandeau = document.getElementById('bandeau-annonces-marquee');
-            var texte = document.getElementById('annonce-defilante');
-            
-            if (res.data && res.data.titre) {
-                bandeau.classList.remove('hidden');
-                texte.innerText = "📢 DERNIÈRE ANNONCE : " + res.data.titre + " • Cliquez sur 'Annonces' pour en savoir plus.";
-            }
-        }
-// ════════════ DÉCLARATION DE PAIEMENT (PARENT) ════════════
-        function ouvrirModalPaiement() {
-            if (listeEnfants.length === 0) { toast.warning("Aucun enfant lié."); return; }
-            
-            var sel = document.getElementById('pay-enfant');
-            sel.innerHTML = '';
-            listeEnfants.forEach(function(e) {
-                sel.innerHTML += '<option value="' + e.id + '">' + e.prenom + ' ' + e.nom + ' - ' + e.classe + '</option>';
-            });
-            
-            document.getElementById('pay-montant').value = '';
-            document.getElementById('pay-recu').value = '';
-            document.getElementById('pay-message').innerText = '';
-            
-            // ✅ CORRECTION ICI : On force l'affichage en flex
-            document.getElementById('modal-paiement-parent').style.display = 'flex';
-        }
 
-        async function envoyerDeclarationPaiement() {
-            var eleveId = document.getElementById('pay-enfant').value;
-            var montant = document.getElementById('pay-montant').value;
-            var methode = document.getElementById('pay-methode').value;
-            var fileInput = document.getElementById('pay-recu');
-            var msg = document.getElementById('pay-message');
-            var btn = document.getElementById('btn-pay-valider');
-
-            if (!eleveId || !montant || parseFloat(montant) <= 0) { msg.innerText = "Saisissez un montant valide."; msg.style.color = "red"; return; }
-
-            btn.disabled = true; btn.innerText = "Envoi en cours..."; msg.innerText = '';
-
-            try {
-                var preuveUrl = null;
-
-                // 1. Upload de l'image si présente
-                if (fileInput.files.length > 0) {
-                    var file = fileInput.files[0];
-                    var resUpload = await EduStorage.uploaderImage(file, 'recus', {
-                        maxWidth: 800, maxHeight: 800, quality: 0.7, maxSizeKo: 150, userId: currentUser.id
-                    });
-                    preuveUrl = resUpload.url;
-                }
-
-                // 2. Insertion dans la base
-                var res = await supabaseClient.from('paiements').insert([{
-                    ecole_id: monEcoleId,
-                    eleve_id: parseInt(eleveId),
-                    montant: parseFloat(montant),
-                    type_paiement: 'Scolarite',
-                    methode: methode,
-                    statut: 'en_attente', // En attente de validation par l'admin
-                    preuve_url: preuveUrl
-                }]);
-
-                if (res.error) throw res.error;
-
-                msg.innerText = "✅ Déclaration envoyée ! En attente de validation.";
-                msg.style.color = "#2EAD5E";
-                btn.innerText = "Envoyé !";
-                // ✅ CORRECTION ICI : On cache avec 'none'
-                setTimeout(function() {
-                    document.getElementById('modal-paiement-parent').style.display = 'none';
-                    btn.disabled = false; btn.innerText = "📤 Envoyer la déclaration";
-                }, 2000);
-
-            } catch (err) {
-                msg.innerText = "Erreur : " + err.message; msg.style.color = "red";
-                btn.disabled = false; btn.innerText = "📤 Envoyer la déclaration";
-            }
-        }
-// ════════════ JUSTIFICATION D'ABSENCE (PARENT) ════════════
-        function ouvrirModalJustification(absenceId) {
-            document.getElementById('justif-absence-id').value = absenceId;
-            document.getElementById('justif-motif').value = '';
-            document.getElementById('justif-fichier').value = '';
-            document.getElementById('justif-message').innerText = '';
-            
-            // On affiche le modal
-            document.getElementById('modal-justification').style.display = 'flex';
-        }
-
-        async function envoyerJustification() {
-            var absenceId = document.getElementById('justif-absence-id').value;
-            var motif = document.getElementById('justif-motif').value.trim();
-            var fileInput = document.getElementById('justif-fichier');
-            var msg = document.getElementById('justif-message');
-            var btn = document.getElementById('btn-envoyer-justif');
-
-            if (!motif) { msg.innerText = "Le motif est obligatoire."; msg.style.color = "red"; return; }
-
-            btn.disabled = true; btn.innerText = "Envoi..."; msg.innerText = '';
-
-            try {
-                var preuveUrl = null;
-                if (fileInput.files.length > 0) {
-                    var file = fileInput.files[0];
-                    var resUpload = await EduStorage.uploaderFichier(file, 'justificatifs', { maxSizeMo: 5, userId: currentUser.id });
-                    preuveUrl = resUpload.url;
-                }
-
-                var res = await supabaseClient.from('absences').update({
-                    motif: motif,
-                    preuve_url: preuveUrl,
-                    statut_justification: 'en_attente'
-                }).eq('id', absenceId);
-
-                if (res.error) throw res.error;
-
-                msg.innerText = "✅ Justificatif envoyé ! En attente de validation.";
-                msg.style.color = "#2EAD5E";
-                btn.innerText = "Envoyé !";
-                setTimeout(function() {
-                    document.getElementById('modal-justification').style.display = 'none';
-                    btn.disabled = false; btn.innerText = "Envoyer";
-                    afficherAbsences();
-                }, 2000);
-
-            } catch (err) {
-                msg.innerText = "Erreur : " + err.message; msg.style.color = "red";
-                btn.disabled = false; btn.innerText = "Envoyer";
-            }
-        }
         async function seDeconnecter() { 
-            await supabaseClient.auth.signOut(); // Détruit le JWT Supabase
-            localStorage.removeItem('eduLinkUser'); // Nettoie le profil local
-            sessionStorage.removeItem('eduLinkUser'); // Nettoie l'ancien système
-            window.location.href = 'index.html'; 
-        }
+    await supabaseClient.auth.signOut(); // Détruit le JWT de manière sécurisée
+    sessionStorage.removeItem('eduLinkUser'); 
+    window.location.href = 'index.html'; 
+}
     </script>
 <script src="layout-pc.js"></script>
-<!-- MODAL PAIEMENT PARENT -->
-<div id="modal-paiement-parent" style="display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.6); z-index: 9999; align-items: center; justify-content: center; padding: 20px;">
-    <div style="background: white; border-radius: 20px; padding: 24px; width: 100%; max-width: 400px; box-shadow: 0 10px 25px rgba(0,0,0,0.2); display: flex; flex-direction: column; gap: 12px;">
-        
-        <!-- En-tête -->
-        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
-            <h2 style="font-size: 18px; font-weight: bold; color: #1f2937; margin: 0;">💳 Déclarer un paiement</h2>
-            <button onclick="document.getElementById('modal-paiement-parent').style.display='none'" style="background: transparent; border: none; font-size: 24px; color: #9ca3af; cursor: pointer; padding: 0;">&times;</button>
-        </div>
-        
-        <!-- Enfant -->
-        <div>
-            <label style="display: block; font-size: 12px; font-weight: bold; color: #4b5563; margin-bottom: 4px;">Pour quel enfant ?</label>
-            <select id="pay-enfant" style="width: 100%; padding: 12px; border-radius: 10px; border: 1px solid #d1d5db; background: #f9fafb; color: #1f2937; font-size: 14px; outline: none;">
-                <!-- Rempli par JS -->
-            </select>
-        </div>
-
-        <!-- Montant -->
-        <div>
-            <label style="display: block; font-size: 12px; font-weight: bold; color: #4b5563; margin-bottom: 4px;">Montant (FCFA)</label>
-            <input type="number" id="pay-montant" placeholder="Ex: 50000" style="width: 100%; padding: 12px; border-radius: 10px; border: 1px solid #d1d5db; background: #f9fafb; color: #1f2937; font-size: 14px; outline: none;">
-        </div>
-
-        <!-- Méthode -->
-        <div>
-            <label style="display: block; font-size: 12px; font-weight: bold; color: #4b5563; margin-bottom: 4px;">Méthode</label>
-            <select id="pay-methode" style="width: 100%; padding: 12px; border-radius: 10px; border: 1px solid #d1d5db; background: #f9fafb; color: #1f2937; font-size: 14px; outline: none;">
-                <option value="wave">Wave</option>
-                <option value="orange_money">Orange Money</option>
-                <option value="especes">Espèces</option>
-            </select>
-        </div>
-
-        <!-- Reçu -->
-        <div>
-            <label style="display: block; font-size: 12px; font-weight: bold; color: #4b5563; margin-bottom: 4px;">Capture d'écran du reçu (optionnel)</label>
-            <input type="file" id="pay-recu" accept="image/*" style="width: 100%; padding: 8px; border-radius: 10px; border: 1px solid #d1d5db; background: #f9fafb; color: #1f2937; font-size: 12px;">
-        </div>
-
-        <!-- Bouton d'envoi -->
-        <button onclick="envoyerDeclarationPaiement()" id="btn-pay-valider" style="width: 100%; background: #16a34a; color: white; font-weight: bold; padding: 14px; border-radius: 12px; border: none; font-size: 14px; cursor: pointer; margin-top: 8px; box-shadow: 0 4px 10px rgba(22, 163, 74, 0.3);">
-            📤 Envoyer la déclaration
-        </button>
-        
-        <!-- Message d'erreur/succès -->
-        <div id="pay-message" style="text-align: center; font-size: 12px; font-weight: bold; margin-top: 4px;"></div>
-    </div>
-</div>
-<!-- MODAL JUSTIFICATION ABSENCE -->
-<div id="modal-justification" style="display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.6); z-index: 9999; align-items: center; justify-content: center; padding: 20px;">
-    <div class="bg-white rounded-2xl p-5 w-full max-w-md shadow-2xl">
-        <h2 class="text-lg font-bold mb-3">Justifier l'absence</h2>
-        <input type="hidden" id="justif-absence-id">
-        <label class="block text-xs font-bold text-gray-700 mb-1">Motif *</label>
-        <textarea id="justif-motif" rows="2" placeholder="Ex: Maladie, rendez-vous médical..." class="w-full px-4 py-2 border rounded-xl mb-3 text-sm"></textarea>
-        
-        <label class="block text-xs font-bold text-gray-700 mb-1">Certificat / Preuve (optionnel)</label>
-        <input type="file" id="justif-fichier" accept="image/*,.pdf" class="w-full px-3 py-2 rounded-xl border border-gray-300 bg-gray-50 text-xs mb-4">
-        
-        <div class="flex gap-2">
-            <button onclick="document.getElementById('modal-justification').classList.add('none')" class="flex-1 bg-gray-100 text-gray-700 font-bold py-2 rounded-xl text-sm">Annuler</button>
-            <button onclick="envoyerJustification()" id="btn-envoyer-justif" class="flex-1 bg-edu-blue text-white font-bold py-2 rounded-xl text-sm">Envoyer</button>
-        </div>
-        <div id="justif-message" class="text-center text-xs font-semibold mt-3"></div>
-    </div>
-</div>
 </body>
 </html>

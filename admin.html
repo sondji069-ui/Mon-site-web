@@ -80,11 +80,6 @@
                         <button onclick="seDeconnecter()" class="w-9 h-9 bg-white bg-opacity-20 rounded-full flex items-center justify-center text-lg hover:bg-opacity-30 transition">🚪</button>
                     </div>
                 </div>
-<!-- Horloge PC (cachée sur mobile) -->
-<div id="horloge-pc" class="hidden lg:flex flex-col items-end mr-4">
-    <span id="heure-pc" style="font-size: 18px; font-weight: 800; color: white;">00:00:00</span>
-    <span id="date-pc" style="font-size: 11px; opacity: 0.8;">Chargement...</span>
-</div>
             </div>
 
             <div id="conteneur-scroll" class="flex-1 overflow-y-auto -mt-4 pt-6 px-4 pb-6">
@@ -149,16 +144,7 @@
             <p id="dash-total-classes" style="font-size: 22px; font-weight: 900; color: #1f2937; margin-top: 2px;">—</p>
         </div>
     </div>
-<!-- NOUVELLE COURBE DE TENDANCE -->
-                    <div class="card-pro anim-up delay-3" style="margin-bottom: 14px; padding: 16px;">
-                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
-                            <p style="font-size: 13px; font-weight: 800; color: #1f2937; margin: 0;">📈 Évolution par classe</p>
-                            <span style="font-size: 10px; color: #6b7280; font-weight: 600;">Moyenne générale</span>
-                        </div>
-                        <div id="graphique-courbe-dashboard" style="width: 100%; height: 60px;">
-                            <p style="text-align: center; color: #9ca3af; font-size: 11px; margin-top: 20px;">Chargement...</p>
-                        </div>
-                    </div>
+
     <!-- Bloc Paiements en attente -->
     <div class="card-pro anim-up delay-3" style="margin-bottom: 14px; display: flex; align-items: center; gap: 12px;">
         <div style="width: 44px; height: 44px; background: #fffbeb; color: #d97706; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 22px; flex-shrink: 0;">💰</div>
@@ -171,91 +157,66 @@
 
     <div class="divider anim-up delay-4">Gestion de l'école</div>
 
-    <!-- NOUVELLE GRILLE PREMIUM (BENTO) -->
+    <!-- Grille d'actions -->
     <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 mb-6 anim-up delay-4">
         
-        <!-- 1. Inscriptions -->
-        <button onclick="afficherDemandesInscription()" class="card-pro" style="position: relative; display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between; padding: 16px; border-radius: 24px; cursor: pointer; text-align: left; border: none; box-shadow: 0 4px 20px rgba(0,0,0,0.03); transition: transform 0.2s, box-shadow 0.2s;" onmouseover="this.style.transform='translateY(-4px)'; this.style.boxShadow='0 8px 25px rgba(0,0,0,0.08)'" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 4px 20px rgba(0,0,0,0.03)'">
-            <div style="width: 48px; height: 48px; background: linear-gradient(135deg, #fff7ed, #ffedd5); color: #ea580c; border-radius: 16px; display: flex; align-items: center; justify-content: center; font-size: 24px; margin-bottom: 12px;">📥</div>
-            <div>
-                <p style="font-size: 13px; font-weight: 800; color: #1f2937; margin: 0;">Inscriptions</p>
-                <p style="font-size: 10px; color: #6b7280; margin: 2px 0 0 0;">À valider</p>
-            </div>
-            <span id="badge-demandes" class="hidden" style="position: absolute; top: 16px; right: 16px; background: #ef4444; color: white; font-weight: 800; min-width: 22px; height: 22px; display: flex; align-items: center; justify-content: center; border-radius: 50%; font-size: 10px; box-shadow: 0 2px 8px rgba(239, 68, 68, 0.4);">0</span>
+        <!-- Réseau social -->
+        <button onclick="afficherReseau()" class="card-pro" style="display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 16px 10px; border-radius: 20px; cursor: pointer; transition: transform 0.2s; text-align: center;">
+            <div style="width: 48px; height: 48px; background: #fce7f3; color: #db2777; border-radius: 16px; display: flex; align-items: center; justify-content: center; font-size: 24px; margin-bottom: 10px;">📱</div>
+            <p style="font-size: 12px; font-weight: 800; color: #1f2937; margin: 0;">Réseau social</p>
+            <p style="font-size: 9px; color: #6b7280; margin: 2px 0 0 0;">Communauté</p>
         </button>
-<!-- Justifications -->
-        <button onclick="afficherJustificationsAdmin()" class="card-pro" style="position: relative; display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between; padding: 16px; border-radius: 24px; cursor: pointer; text-align: left; border: none; box-shadow: 0 4px 20px rgba(0,0,0,0.03); transition: transform 0.2s, box-shadow 0.2s;" onmouseover="this.style.transform='translateY(-4px)'; this.style.boxShadow='0 8px 25px rgba(0,0,0,0.08)'" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 4px 20px rgba(0,0,0,0.03)'">
-            <div style="width: 48px; height: 48px; background: linear-gradient(135deg, #f0fdf4, #dcfce7); color: #16a34a; border-radius: 16px; display: flex; align-items: center; justify-content: center; font-size: 24px; margin-bottom: 12px;">📝</div>
-            <div>
-                <p style="font-size: 13px; font-weight: 800; color: #1f2937; margin: 0;">Justifications</p>
-                <p style="font-size: 10px; color: #6b7280; margin: 2px 0 0 0;">Absences</p>
-            </div>
-            <span id="badge-justifs" class="hidden" style="position: absolute; top: 16px; right: 16px; background: #16a34a; color: white; font-weight: 800; min-width: 22px; height: 22px; display: flex; align-items: center; justify-content: center; border-radius: 50%; font-size: 10px;">0</span>
-        </button>
-
-        <!-- 2. Réseau Social -->
-        <button onclick="afficherReseau()" class="card-pro" style="display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between; padding: 16px; border-radius: 24px; cursor: pointer; text-align: left; border: none; box-shadow: 0 4px 20px rgba(0,0,0,0.03); transition: transform 0.2s, box-shadow 0.2s;" onmouseover="this.style.transform='translateY(-4px)'; this.style.boxShadow='0 8px 25px rgba(0,0,0,0.08)'" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 4px 20px rgba(0,0,0,0.03)'">
-            <div style="width: 48px; height: 48px; background: linear-gradient(135deg, #fce7f3, #fbcfe8); color: #db2777; border-radius: 16px; display: flex; align-items: center; justify-content: center; font-size: 24px; margin-bottom: 12px;">📱</div>
-            <div>
-                <p style="font-size: 13px; font-weight: 800; color: #1f2937; margin: 0;">Réseau</p>
-                <p style="font-size: 10px; color: #6b7280; margin: 2px 0 0 0;">Publications</p>
-            </div>
-        </button>
-
-        <!-- 3. Emploi du temps -->
-        <button onclick="afficherGenerateurEmploi()" class="card-pro" style="display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between; padding: 16px; border-radius: 24px; cursor: pointer; text-align: left; border: none; box-shadow: 0 4px 20px rgba(0,0,0,0.03); transition: transform 0.2s, box-shadow 0.2s;" onmouseover="this.style.transform='translateY(-4px)'; this.style.boxShadow='0 8px 25px rgba(0,0,0,0.08)'" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 4px 20px rgba(0,0,0,0.03)'">
-            <div style="width: 48px; height: 48px; background: linear-gradient(135deg, #eef2ff, #e0e7ff); color: #4f46e5; border-radius: 16px; display: flex; align-items: center; justify-content: center; font-size: 24px; margin-bottom: 12px;">🤖</div>
-            <div>
-                <p style="font-size: 13px; font-weight: 800; color: #1f2937; margin: 0;">Emploi tps</p>
-                <p style="font-size: 10px; color: #6b7280; margin: 2px 0 0 0;">Générateur</p>
-            </div>
-        </button>
-
-        <!-- 4. Vue en direct -->
-        <button onclick="afficherDashboardLive()" class="card-pro" style="position: relative; display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between; padding: 16px; border-radius: 24px; cursor: pointer; text-align: left; border: none; box-shadow: 0 4px 20px rgba(0,0,0,0.03); transition: transform 0.2s, box-shadow 0.2s;" onmouseover="this.style.transform='translateY(-4px)'; this.style.boxShadow='0 8px 25px rgba(0,0,0,0.08)'" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 4px 20px rgba(0,0,0,0.03)'">
-            <div style="width: 48px; height: 48px; background: linear-gradient(135deg, #fef2f2, #fee2e2); color: #dc2626; border-radius: 16px; display: flex; align-items: center; justify-content: center; font-size: 24px; margin-bottom: 12px;">🔴</div>
-            <div>
-                <p style="font-size: 13px; font-weight: 800; color: #1f2937; margin: 0;">En direct</p>
-                <p style="font-size: 10px; color: #6b7280; margin: 2px 0 0 0;">Cours actuels</p>
-            </div>
-            <span id="badge-live-count" class="hidden" style="position: absolute; top: 16px; right: 16px; background: #dc2626; color: white; font-weight: 800; min-width: 22px; height: 22px; display: flex; align-items: center; justify-content: center; border-radius: 50%; font-size: 10px; box-shadow: 0 2px 8px rgba(220, 38, 38, 0.4);">0</span>
-        </button>
-
-        <!-- 5. Mon équipe -->
-        <button onclick="afficherEquipe()" class="card-pro" style="position: relative; display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between; padding: 16px; border-radius: 24px; cursor: pointer; text-align: left; border: none; box-shadow: 0 4px 20px rgba(0,0,0,0.03); transition: transform 0.2s, box-shadow 0.2s;" onmouseover="this.style.transform='translateY(-4px)'; this.style.boxShadow='0 8px 25px rgba(0,0,0,0.08)'" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 4px 20px rgba(0,0,0,0.03)'">
-            <div style="width: 48px; height: 48px; background: linear-gradient(135deg, #f0fdfa, #ccfbf1); color: #0d9488; border-radius: 16px; display: flex; align-items: center; justify-content: center; font-size: 24px; margin-bottom: 12px;">👥</div>
-            <div>
-                <p style="font-size: 13px; font-weight: 800; color: #1f2937; margin: 0;">Équipe</p>
-                <p style="font-size: 10px; color: #6b7280; margin: 2px 0 0 0;">Staff</p>
-            </div>
-            <span id="badge-equipe" class="hidden" style="position: absolute; top: 16px; right: 16px; background: #14b8a6; color: white; font-weight: 800; min-width: 22px; height: 22px; display: flex; align-items: center; justify-content: center; border-radius: 50%; font-size: 10px; box-shadow: 0 2px 8px rgba(20, 184, 166, 0.4);">0</span>
-        </button>
-
-        <!-- 7. Mes salles -->
-        <button onclick="afficherGestionSalles()" class="card-pro" style="display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between; padding: 16px; border-radius: 24px; cursor: pointer; text-align: left; border: none; box-shadow: 0 4px 20px rgba(0,0,0,0.03); transition: transform 0.2s, box-shadow 0.2s;" onmouseover="this.style.transform='translateY(-4px)'; this.style.boxShadow='0 8px 25px rgba(0,0,0,0.08)'" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 4px 20px rgba(0,0,0,0.03)'">
-            <div style="width: 48px; height: 48px; background: linear-gradient(135deg, #ecfeff, #cffafe); color: #0891b2; border-radius: 16px; display: flex; align-items: center; justify-content: center; font-size: 24px; margin-bottom: 12px;">🏫</div>
-            <div>
-                <p style="font-size: 13px; font-weight: 800; color: #1f2937; margin: 0;">Salles</p>
-                <p style="font-size: 10px; color: #6b7280; margin: 2px 0 0 0;">Bâtiments</p>
-            </div>
-        </button>
-
-        <!-- 8. Code d'accès -->
-        <button onclick="afficherCodeAcces()" class="card-pro" style="display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between; padding: 16px; border-radius: 24px; cursor: pointer; text-align: left; border: none; box-shadow: 0 4px 20px rgba(0,0,0,0.03); transition: transform 0.2s, box-shadow 0.2s;" onmouseover="this.style.transform='translateY(-4px)'; this.style.boxShadow='0 8px 25px rgba(0,0,0,0.08)'" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 4px 20px rgba(0,0,0,0.03)'">
-            <div style="width: 48px; height: 48px; background: linear-gradient(135deg, #eff6ff, #dbeafe); color: #2563eb; border-radius: 16px; display: flex; align-items: center; justify-content: center; font-size: 24px; margin-bottom: 12px;">🎫</div>
-            <div>
-                <p style="font-size: 13px; font-weight: 800; color: #1f2937; margin: 0;">Code école</p>
-                <p style="font-size: 10px; color: #6b7280; margin: 2px 0 0 0;">Partager</p>
-            </div>
-        </button>
-
-        <!-- 9. Salle des profs -->
-        <button onclick="afficherSalleProfs()" class="card-pro" style="display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between; padding: 16px; border-radius: 24px; cursor: pointer; text-align: left; border: none; box-shadow: 0 4px 20px rgba(0,0,0,0.03); transition: transform 0.2s, box-shadow 0.2s;" onmouseover="this.style.transform='translateY(-4px)'; this.style.boxShadow='0 8px 25px rgba(0,0,0,0.08)'" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 4px 20px rgba(0,0,0,0.03)'">
+<!-- Salle des profs -->
+        <button onclick="afficherSalleProfs()" class="card-pro" style="display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between; padding: 16px; border-radius: 24px; cursor: pointer; text-align: left; background: linear-gradient(145deg, #ffffff, #f8fafc); border: none; box-shadow: 0 4px 20px rgba(0,0,0,0.03); transition: transform 0.2s, box-shadow 0.2s;" onmouseover="this.style.transform='translateY(-4px)'; this.style.boxShadow='0 8px 25px rgba(0,0,0,0.08)'" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 4px 20px rgba(0,0,0,0.03)'">
             <div style="width: 48px; height: 48px; background: linear-gradient(135deg, #f3e8ff, #e9d5ff); color: #9333ea; border-radius: 16px; display: flex; align-items: center; justify-content: center; font-size: 24px; margin-bottom: 12px;">👨🏾‍🏫</div>
             <div>
                 <p style="font-size: 13px; font-weight: 800; color: #1f2937; margin: 0;">Salle des profs</p>
-                <p style="font-size: 10px; color: #6b7280; margin: 2px 0 0 0;">Discussion</p>
+                <p style="font-size: 10px; color: #6b7280; margin: 2px 0 0 0;">Discussion staff</p>
             </div>
+        </button>
+        <!-- Demandes d'inscription -->
+        <button onclick="afficherDemandesInscription()" class="card-pro" style="position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 16px 10px; border-radius: 20px; cursor: pointer; transition: transform 0.2s; text-align: center;">
+            <div style="width: 48px; height: 48px; background: #fff7ed; color: #ea580c; border-radius: 16px; display: flex; align-items: center; justify-content: center; font-size: 24px; margin-bottom: 10px;">📥</div>
+            <p style="font-size: 12px; font-weight: 800; color: #1f2937; margin: 0;">Inscriptions</p>
+            <p style="font-size: 9px; color: #6b7280; margin: 2px 0 0 0;">À valider</p>
+            <span id="badge-demandes" class="hidden chip" style="position: absolute; top: 10px; right: 10px; background: #ef4444; color: white; font-weight: 800; min-width: 20px; height: 20px; display: flex; align-items: center; justify-content: center; border-radius: 50%; font-size: 10px;">0</span>
+        </button>
+
+        <!-- Équipe -->
+        <button onclick="afficherEquipe()" class="card-pro" style="position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 16px 10px; border-radius: 20px; cursor: pointer; transition: transform 0.2s; text-align: center;">
+            <div style="width: 48px; height: 48px; background: #f0fdfa; color: #0d9488; border-radius: 16px; display: flex; align-items: center; justify-content: center; font-size: 24px; margin-bottom: 10px;">👥</div>
+            <p style="font-size: 12px; font-weight: 800; color: #1f2937; margin: 0;">Mon équipe</p>
+            <p style="font-size: 9px; color: #6b7280; margin: 2px 0 0 0;">Staff</p>
+            <span id="badge-equipe" class="hidden chip" style="position: absolute; top: 10px; right: 10px; background: #14b8a6; color: white; font-weight: 800; min-width: 20px; height: 20px; display: flex; align-items: center; justify-content: center; border-radius: 50%; font-size: 10px;">0</span>
+        </button>
+
+        <!-- Vue en direct -->
+        <button onclick="afficherDashboardLive()" class="card-pro" style="position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 16px 10px; border-radius: 20px; cursor: pointer; transition: transform 0.2s; text-align: center;">
+            <div style="width: 48px; height: 48px; background: #fef2f2; color: #dc2626; border-radius: 16px; display: flex; align-items: center; justify-content: center; font-size: 24px; margin-bottom: 10px;">🔴</div>
+            <p style="font-size: 12px; font-weight: 800; color: #1f2937; margin: 0;">En direct</p>
+            <p style="font-size: 9px; color: #6b7280; margin: 2px 0 0 0;">Cours actuels</p>
+            <span id="badge-live-count" class="hidden chip" style="position: absolute; top: 10px; right: 10px; background: #dc2626; color: white; font-weight: 800; min-width: 20px; height: 20px; display: flex; align-items: center; justify-content: center; border-radius: 50%; font-size: 10px;">0</span>
+        </button>
+
+        <!-- Générateur -->
+        <button onclick="afficherGenerateurEmploi()" class="card-pro" style="display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 16px 10px; border-radius: 20px; cursor: pointer; transition: transform 0.2s; text-align: center;">
+            <div style="width: 48px; height: 48px; background: #eef2ff; color: #4f46e5; border-radius: 16px; display: flex; align-items: center; justify-content: center; font-size: 24px; margin-bottom: 10px;">🤖</div>
+            <p style="font-size: 12px; font-weight: 800; color: #1f2937; margin: 0;">Emploi du temps</p>
+            <p style="font-size: 9px; color: #6b7280; margin: 2px 0 0 0;">Auto</p>
+        </button>
+
+        <!-- Salles -->
+        <button onclick="afficherGestionSalles()" class="card-pro" style="display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 16px 10px; border-radius: 20px; cursor: pointer; transition: transform 0.2s; text-align: center;">
+            <div style="width: 48px; height: 48px; background: #ecfeff; color: #0891b2; border-radius: 16px; display: flex; align-items: center; justify-content: center; font-size: 24px; margin-bottom: 10px;">🏫</div>
+            <p style="font-size: 12px; font-weight: 800; color: #1f2937; margin: 0;">Mes salles</p>
+            <p style="font-size: 9px; color: #6b7280; margin: 2px 0 0 0;">Gestion</p>
+        </button>
+
+        <!-- Code d'accès -->
+        <button onclick="afficherCodeAcces()" class="card-pro" style="display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 16px 10px; border-radius: 20px; cursor: pointer; transition: transform 0.2s; text-align: center;">
+            <div style="width: 48px; height: 48px; background: #eff6ff; color: #2563eb; border-radius: 16px; display: flex; align-items: center; justify-content: center; font-size: 24px; margin-bottom: 10px;">🎫</div>
+            <p style="font-size: 12px; font-weight: 800; color: #1f2937; margin: 0;">Code école</p>
+            <p style="font-size: 9px; color: #6b7280; margin: 2px 0 0 0;">Partager</p>
         </button>
 
     </div>
@@ -374,7 +335,6 @@
                     <h1 class="text-lg font-bold text-gray-800 mb-2">Paiements</h1>
                     <p class="text-xs text-gray-500 mb-3">Vue globale des encaissements.</p>
                     <div id="pv2-stats" class="mb-3"></div>
-<div id="pv2-attente-validation" class="mb-4"></div>
                     <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-3 mb-3 space-y-2">
                         <input type="text" id="pv2-recherche" oninput="pv2Filtrer()" placeholder="Rechercher un eleve (nom, matricule)" class="w-full px-3 py-2 rounded-xl border border-gray-300 text-xs">
                         <div class="grid grid-cols-2 gap-2">
@@ -627,7 +587,6 @@
                         <select id="paiement-statut" class="w-full px-4 py-3 rounded-xl border border-gray-300 bg-white"><option value="paye">Paye</option><option value="en_attente">En attente</option></select>
                         <button onclick="sauvegarderPaiement()" class="w-full bg-edu-green text-white font-bold py-3 rounded-xl">Encaisser</button>
                         <div id="message-paiement" class="text-center text-sm font-semibold"></div>
-
                     </div>
                 </div>
 
@@ -856,7 +815,7 @@
                             <option value="jour">Aujourd'hui</option>
                             <option value="semaine">Cette semaine</option>
                             <option value="mois" selected>Ce mois</option>
-                            <option value="semestre">Ce semestre</option>
+                            <option value="trimestre">Ce trimestre</option>
                             <option value="annee">Cette annee</option>
                         </select>
                     </div>
@@ -871,7 +830,7 @@
                     <p class="text-xs text-gray-500 mb-3">Vue globale et comparaison entre classes.</p>
 
                     <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-3 mb-3 space-y-2">
-                        <select id="stats-semestre" onchange="statsGlobalesCharger()" class="w-full px-3 py-2 rounded-xl border border-gray-300 bg-white text-xs">
+                        <select id="stats-trimestre" onchange="statsGlobalesCharger()" class="w-full px-3 py-2 rounded-xl border border-gray-300 bg-white text-xs">
                             <option value="1">Semestre 1</option>
                             <option value="2">Semestre 2</option>
                         </select>
@@ -895,7 +854,7 @@
                             <option value="moyenne">Moyenne faible (moins de 8/20)</option>
                             <option value="absences">Absences non justifiees (5+)</option>
                         </select>
-                        <select id="alerte-semestre" onchange="chargerAlertes()" class="w-full px-3 py-2 rounded-xl border border-gray-300 bg-white text-xs">
+                        <select id="alerte-trimestre" onchange="chargerAlertes()" class="w-full px-3 py-2 rounded-xl border border-gray-300 bg-white text-xs">
                             <option value="1">Semestre 1</option>
                             <option value="2">Semestre 2</option>
                         </select>
@@ -1326,30 +1285,6 @@
                     <button onclick="afficherGestionEnseignants()" class="text-2xl mb-3">Retour</button>
                     <div id="fiche-enseignant-contenu"></div>
                 </div>
-<!-- ARCHIVES (ADMIN) -->
-<div id="view-documents-admin" class="hidden fade-in">
-    <div class="flex items-center gap-3 mb-3">
-        <button onclick="retourAccueil()" class="text-2xl">⬅️</button>
-        <div class="flex-1">
-            <h1 class="text-lg font-bold text-gray-800">📁 Archives de l'école</h1>
-            <p class="text-xs text-gray-500">Tous les bulletins générés</p>
-        </div>
-    </div>
-
-    <!-- Plus de tabs, juste la liste -->
-    <div id="liste-docs-admin" class="space-y-3"></div>
-</div>
-<!-- JUSTIFICATIONS (ADMIN) -->
-<div id="view-justifications-admin" class="hidden fade-in">
-    <div class="flex items-center gap-3 mb-3">
-        <button onclick="retourAccueil()" class="text-2xl">⬅️</button>
-        <div>
-            <h1 class="text-lg font-bold text-gray-800">📝 Justifications d'absences</h1>
-            <p class="text-xs text-gray-500">Valider ou refuser les justificatifs</p>
-        </div>
-    </div>
-    <div id="liste-justifications-admin" class="space-y-3"></div>
-</div>
                 <div id="view-notifications" class="hidden fade-in">
                     <button onclick="retourAccueil()" class="text-2xl mb-4">⬅️</button>
                     <h1 class="text-lg font-bold text-gray-800 mb-4">Notifications</h1>
@@ -1368,7 +1303,6 @@
     </div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="config.js"></script>
-<script src="auth.js"></script>
 
     <!-- ═══════════════ SCRIPT PRINCIPAL ═══════════════ -->
     <script>
@@ -1401,7 +1335,7 @@ window.CRENEAUX_EDT = window.CRENEAUX_EDT || [
             if (btn) btn.innerHTML = estDark ? '☀️' : '🌙';
         }
 
-        const sessionUser = localStorage.getItem('eduLinkUser')
+        const sessionUser = sessionStorage.getItem('eduLinkUser');
         if (!sessionUser) { window.location.href = 'index.html'; }
         const parsedUser = JSON.parse(sessionUser);
         let currentUser = null, monEcoleId = null,
@@ -1450,8 +1384,6 @@ window.CRENEAUX_EDT = window.CRENEAUX_EDT || [
             document.getElementById('view-accueil').classList.remove('hidden');
             chargerDashboardJour();
             chargerStats();
-
-chargerCourbeTendance();
             chargerBadgeNotifs();
             chargerBadgeDemandes();
             chargerBadgeEquipe();
@@ -1496,65 +1428,7 @@ chargerCourbeTendance();
 
             afficherStats(stats);
         }
-// ════════════ COURBE DE TENDANCE ════════════
-        async function chargerCourbeTendance() {
-            var conteneur = document.getElementById('graphique-courbe-dashboard');
-            if (!conteneur) return;
 
-            // 1. Récupérer les classes de l'école
-            var resClasses = await supabaseClient.from('classes').select('id, nom').eq('ecole_id', monEcoleId).order('nom');
-            var classes = resClasses.data || [];
-            
-            if (classes.length === 0) {
-                conteneur.innerHTML = '<p style="text-align: center; color: #9ca3af; font-size: 11px; margin-top: 20px;">Aucune donnée.</p>';
-                return;
-            }
-
-            var labels = [];
-            var moyennes = [];
-
-            // 2. Calculer la moyenne pour chaque classe
-            for (var i = 0; i < classes.length; i++) {
-                var c = classes[i];
-                // On récupère les élèves de la classe
-                var resEleves = await supabaseClient.from('eleves').select('id').eq('classe_id', c.id);
-                var eleveIds = (resEleves.data || []).map(e => e.id);
-                
-                var moyClasse = 0;
-                if (eleveIds.length > 0) {
-                    // On récupère toutes les notes de ces élèves
-                    var resNotes = await supabaseClient.from('notes').select('note, coefficient').in('eleve_id', eleveIds);
-                    if (resNotes.data && resNotes.data.length > 0) {
-                        var tp = 0, tc = 0;
-                        resNotes.data.forEach(n => {
-                            tp += parseFloat(n.note) * (n.coefficient || 1);
-                            tc += (n.coefficient || 1);
-                        });
-                        if (tc > 0) moyClasse = tp / tc;
-                    }
-                }
-                // On garde les noms courts pour l'affichage
-                labels.push(c.nom.substring(0, 6) + (c.nom.length > 6 ? '...' : ''));
-                moyennes.push(parseFloat(moyClasse.toFixed(2)));
-            }
-
-            // 3. Générer le graphique avec la fonction de `charts.js`
-            if (typeof charts !== 'undefined') {
-                var couleurCourbe = '#10B981'; // Vert
-                var graphSvg = charts.sparkline(moyennes, couleurCourbe);
-                
-                // On ajoute les labels (noms des classes) sous la courbe
-                var labelsHtml = '<div style="display: flex; justify-content: space-between; margin-top: 4px;">';
-                labels.forEach(function(lbl) {
-                    labelsHtml += '<span style="font-size: 9px; color: #9ca3af; font-weight: 600;">' + lbl + '</span>';
-                });
-                labelsHtml += '</div>';
-
-                conteneur.innerHTML = graphSvg + labelsHtml;
-            } else {
-                conteneur.innerHTML = '<p style="text-align: center; color: #ef4444; font-size: 11px;">Erreur: charts.js non chargé.</p>';
-            }
-        }
         function afficherStats(stats) {
             var elTotalElv = document.getElementById('total-eleves');
             var elTotalProfs = document.getElementById('total-profs');
@@ -2265,15 +2139,20 @@ chargerCourbeTendance();
             try {
                 if (userId) {
                     const upd = { prenom, nom, email, sous_role: sousRole, telephone: telephone || null, permissions: staffPermissionsTemp };
-                    await supabaseClient.from('utilisateurs').update(upd).eq('id', userId);
+                    if (password) upd.mot_de_passe = await hashPassword(password);
+                    const { error } = await supabaseClient.from('utilisateurs').update(upd).eq('id', userId);
+                    if (error) throw error;
                 } else {
-                    await creerUtilisateur({
-                        email, password, prenom, nom,
-                        role: 'staff', sous_role: sousRole,
-                        telephone: telephone || null, genre: 'M', statut: 'actif',
-                        permissions: staffPermissionsTemp,
-                        ecole_id: monEcoleId
-                    });
+                    const { data: existant } = await supabaseClient.from('utilisateurs').select('id').eq('email', email).maybeSingle();
+                    if (existant) { msg.innerText = "Cet email est deja utilise."; msg.style.color = "#EF4444"; btn.disabled = false; btn.innerText = "Enregistrer"; return; }
+                    const passwordHashe = await hashPassword(password);
+                    const { error } = await supabaseClient.from('utilisateurs').insert([{
+                        ecole_id: monEcoleId, role: 'staff', sous_role: sousRole,
+                        prenom, nom, email, telephone: telephone || null,
+                        mot_de_passe: passwordHashe, statut: 'actif',
+                        permissions: staffPermissionsTemp
+                    }]);
+                    if (error) throw error;
                 }
                 msg.innerText = "Membre enregistre !"; msg.style.color = "#2EAD5E";
                 setTimeout(() => afficherEquipe(), 900);
@@ -2527,39 +2406,14 @@ let creneauxMasques = new Set();
         async function afficherGestionEmploi() {
             hideAllViews();
             document.getElementById('view-emploi-classes').classList.remove('hidden');
-            document.getElementById('liste-classes-emploi').innerHTML = skeleton.lignes(4); // Loading
-
-            // 1. Requêtes parallèles
-            const [resClasses, resCours] = await Promise.all([
-                supabaseClient.from('classes').select('id, nom').eq('ecole_id', monEcoleId).order('nom'),
-                supabaseClient.from('emploi_du_temps').select('classe_id').eq('ecole_id', monEcoleId)
-            ]);
-
-            const classes = resClasses.data || [];
-            const cours = resCours.data || [];
-
-            // 2. Comptage en mémoire
-            const countParClasse = {};
-            cours.forEach(c => {
-                countParClasse[c.classe_id] = (countParClasse[c.classe_id] || 0) + 1;
-            });
-
+            const { data: classes } = await supabaseClient.from('classes').select('*').eq('ecole_id', monEcoleId).order('nom');
             let html = '';
-            if (classes.length > 0) {
-                classes.forEach(c => {
-                    const nbCours = countParClasse[c.id] || 0;
-                    html += `<div onclick="afficherEmploiClasse(${c.id}, '${c.nom.replace(/'/g, "\\'")}')" class="bg-white p-4 rounded-2xl shadow-sm border border-gray-100 flex items-center gap-3 cursor-pointer hover:shadow-md transition">
-                        <div class="w-12 h-12 bg-indigo-100 rounded-full flex items-center justify-center text-2xl">🏫</div>
-                        <div class="flex-1">
-                            <p class="text-sm font-bold text-gray-800">${echapperHtml(c.nom)}</p>
-                            <p class="text-[10px] text-gray-500">${nbCours} cours planifiés</p>
-                        </div>
-                        <span class="text-xl text-gray-400">→</span>
-                    </div>`;
-                });
-            } else {
-                html = '<p class="text-gray-500 text-center py-4">Aucune classe.</p>';
-            }
+            if (classes && classes.length > 0) {
+                for (const c of classes) {
+                    const { count } = await supabaseClient.from('emploi_du_temps').select('*', { count: 'exact', head: true }).eq('classe_id', c.id);
+                    html += '<div onclick="afficherEmploiClasse(' + c.id + ', \'' + c.nom.replace(/'/g, "\\'") + '\')" class="bg-white p-4 rounded-2xl shadow-sm border border-gray-100 flex items-center gap-3 cursor-pointer hover:shadow-md transition"><div class="w-12 h-12 bg-indigo-100 rounded-full flex items-center justify-center text-2xl">🏫</div><div class="flex-1"><p class="text-sm font-bold text-gray-800">' + c.nom + '</p><p class="text-[10px] text-gray-500">' + (count || 0) + ' cours</p></div><span class="text-xl text-gray-400">→</span></div>';
+                }
+            } else html = '<p class="text-gray-500 text-center py-4">Aucune classe.</p>';
             document.getElementById('liste-classes-emploi').innerHTML = html;
         }
 
@@ -3160,47 +3014,14 @@ coursActuelsAdmin = cours || [];
         async function afficherGestionClasses() {
             hideAllViews();
             document.getElementById('view-liste-classes').classList.remove('hidden');
-            document.getElementById('liste-classes-admin').innerHTML = skeleton.lignes(4); // Loading
-
-            // 1. On fait les 2 requêtes EN MÊME TEMPS (gain de temps)
-            const [resClasses, resEleves] = await Promise.all([
-                supabaseClient.from('classes').select('*').eq('ecole_id', monEcoleId).order('nom'),
-                supabaseClient.from('eleves').select('classe_id').eq('ecole_id', monEcoleId)
-            ]);
-
-            const classes = resClasses.data || [];
-            const eleves = resEleves.data || [];
-
-            // 2. On compte les élèves en mémoire (0 requête réseau supplémentaire)
-            const countParClasse = {};
-            eleves.forEach(e => {
-                countParClasse[e.classe_id] = (countParClasse[e.classe_id] || 0) + 1;
-            });
-
+            const { data: classes } = await supabaseClient.from('classes').select('*').eq('ecole_id', monEcoleId).order('nom');
             let html = '';
-            if (classes.length > 0) {
-                classes.forEach(c => {
-                    const nbEleves = countParClasse[c.id] || 0;
-                    const frais = (c.frais_scolarite || 0).toLocaleString('fr-FR');
-                    
-                    html += `<div onclick="afficherFicheClasse(${c.id})" data-search="${echapperHtml(c.nom)} ${echapperHtml(c.niveau || '')}" class="bg-white p-4 rounded-2xl shadow-sm border border-gray-100 cursor-pointer hover:shadow-md transition">
-                        <div class="flex items-center gap-3 mb-2">
-                            <div class="w-10 h-10 bg-indigo-100 rounded-full flex items-center justify-center text-xl">🏫</div>
-                            <div class="flex-1 min-w-0">
-                                <p class="text-sm font-bold text-gray-800">${echapperHtml(c.nom)}</p>
-                                <p class="text-[10px] text-gray-500">${echapperHtml(c.niveau || '')} • ${nbEleves} élèves • ${frais} FCFA</p>
-                            </div>
-                            <span class="text-xl text-gray-400">→</span>
-                        </div>
-                        <div class="flex gap-2 justify-end">
-                            <button onclick="event.stopPropagation(); editerClasse(${c.id})" class="bg-blue-50 text-edu-blue text-xs font-bold px-3 py-1 rounded-lg">Modifier</button>
-                            <button onclick="event.stopPropagation(); supprimerClasse(${c.id}, '${c.nom.replace(/'/g, "\\'")}')" class="bg-red-50 text-edu-red text-xs font-bold px-3 py-1 rounded-lg">Supprimer</button>
-                        </div>
-                    </div>`;
-                });
-            } else {
-                html = '<p class="text-gray-500 text-center py-4">Aucune classe.</p>';
-            }
+            if (classes && classes.length > 0) {
+                for (const c of classes) {
+                    const { count } = await supabaseClient.from('eleves').select('*', { count: 'exact', head: true }).eq('classe_id', c.id);
+                    html += '<div onclick="afficherFicheClasse(' + c.id + ')" data-search="' + c.nom + ' ' + (c.niveau || '') + '" class="bg-white p-4 rounded-2xl shadow-sm border border-gray-100 cursor-pointer hover:shadow-md transition"><div class="flex items-center gap-3 mb-2"><div class="w-10 h-10 bg-indigo-100 rounded-full flex items-center justify-center text-xl">🏫</div><div class="flex-1"><p class="text-sm font-bold text-gray-800">' + c.nom + '</p><p class="text-[10px] text-gray-500">' + (c.niveau || '') + ' - ' + (count || 0) + ' eleves - ' + (c.frais_scolarite || 0) + ' FCFA</p></div><span class="text-xl text-gray-400">→</span></div><div class="flex gap-2 justify-end"><button onclick="event.stopPropagation(); editerClasse(' + c.id + ')" class="bg-blue-50 text-edu-blue text-xs font-bold px-3 py-1 rounded-lg">Modifier</button><button onclick="event.stopPropagation(); supprimerClasse(' + c.id + ', \'' + c.nom + '\')" class="bg-red-50 text-edu-red text-xs font-bold px-3 py-1 rounded-lg">Supprimer</button></div></div>';
+                }
+            } else html = '<p class="text-gray-500 text-center py-4">Aucune classe.</p>';
             document.getElementById('liste-classes-admin').innerHTML = html;
         }
 
@@ -3453,30 +3274,36 @@ if (window.Cache) Cache.invalidatePattern('admin_');
             try {
                 let ensIdFinal = id;
                 if (userId) {
-                    await supabaseClient.from('utilisateurs').update({ prenom, nom, email }).eq('id', userId);
+                    const upd = { prenom, nom, email };
+                    if (password) upd.mot_de_passe = await hashPassword(password);
+                    await supabaseClient.from('utilisateurs').update(upd).eq('id', userId);
                     if (id) await supabaseClient.from('enseignants').update({ specialite: document.getElementById('ens-specialite').value, date_embauche: document.getElementById('ens-embauche').value || null }).eq('id', id);
                 } else {
-                    const nouvelEns = await creerUtilisateur({
-                        email, password, prenom, nom,
-                        role: 'enseignant', statut: 'actif', genre: 'M',
-                        ecole_id: monEcoleId
-                    });
-                    const { data: ens } = await supabaseClient.from('enseignants').insert([{
-                        utilisateur_id: nouvelEns.id,
-                        specialite: document.getElementById('ens-specialite').value,
-                        date_embauche: document.getElementById('ens-embauche').value || null
-                    }]).select().single();
-                    ensIdFinal = ens.id;
+                    const passwordHashe = await hashPassword(password);
+                    const { data: nu } = await supabaseClient.from('utilisateurs').insert([{ ecole_id: monEcoleId, role: 'enseignant', prenom, nom, email, mot_de_passe: passwordHashe, statut: 'actif' }]).select().single();
+                    const { data: ne } = await supabaseClient.from('enseignants').insert([{ utilisateur_id: nu.id, specialite: document.getElementById('ens-specialite').value, date_embauche: document.getElementById('ens-embauche').value || null }]).select().single();
+                    ensIdFinal = ne.id;
                 }
+
                 if (ensIdFinal) {
                     await supabaseClient.from('affectations').delete().eq('enseignant_id', ensIdFinal);
                     if (affsValides.length > 0) {
-                        await supabaseClient.from('affectations').insert(affsValides.map(a => ({ enseignant_id: ensIdFinal, classe_id: parseInt(a.classe_id), matiere: a.matiere.trim() })));
+                        const lignes = affsValides.map(a => ({
+                            enseignant_id: ensIdFinal,
+                            classe_id: parseInt(a.classe_id),
+                            matiere: a.matiere.trim()
+                        }));
+                        await supabaseClient.from('affectations').insert(lignes);
                     }
                 }
-                msg.innerText = "Enregistre ! (" + affsValides.length + " affectation(s))"; msg.style.color = "green";
+
+                msg.innerText = "Enregistre ! (" + affsValides.length + " affectation(s))";
+                msg.style.color = "green";
                 setTimeout(() => afficherGestionEnseignants(), 1200);
-            } catch (err) { msg.innerText = "Erreur : " + err.message; msg.style.color = "red"; }
+            } catch (err) {
+                msg.innerText = "Erreur : " + err.message;
+                msg.style.color = "red";
+            }
         }
 
         async function supprimerEnseignant(ensId, userId) {
@@ -3584,13 +3411,12 @@ let elvPage = 0;         // page actuelle (0, 1, 2...)
                 return;
             }
 
-            var htmlMobile = '<div class="lg:hidden space-y-3">'; // VUE MOBILE
-            var htmlPc = '<div class="hidden lg:block bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden"><table class="w-full text-left border-collapse"><thead class="bg-gray-50 border-b border-gray-100"><tr><th class="p-4 text-xs font-bold text-gray-500 uppercase">Élève</th><th class="p-4 text-xs font-bold text-gray-500 uppercase">Matricule</th><th class="p-4 text-xs font-bold text-gray-500 uppercase">Classe</th><th class="p-4 text-xs font-bold text-gray-500 uppercase">Statut</th><th class="p-4 text-xs font-bold text-gray-500 uppercase text-right">Actions</th></tr></thead><tbody>'; // VUE PC
+            var html = '';
 
             liste.forEach(function(e) {
-                var prenom = e.utilisateurs ? e.utilisateurs.prenom : '?';
-                var nom = e.utilisateurs ? e.utilisateurs.nom : '?';
-                var email = e.utilisateurs ? e.utilisateurs.email : '';
+                var prenom = e.utilisateurs ? echapperHtml(e.utilisateurs.prenom) : '?';
+                var nom = e.utilisateurs ? echapperHtml(e.utilisateurs.nom) : '?';
+                var email = e.utilisateurs ? echapperHtml(e.utilisateurs.email) : '';
                 var statutUser = e.utilisateurs ? e.utilisateurs.statut : 'actif';
                 var classeNom = e.classes ? e.classes.nom : 'Sans classe';
                 var initiale = prenom.charAt(0).toUpperCase();
@@ -3600,27 +3426,27 @@ let elvPage = 0;         // page actuelle (0, 1, 2...)
                 else if (statutUser === 'en_attente') badgeStatut = '<span class="bg-orange-100 text-edu-orange text-[9px] font-bold px-2 py-0.5 rounded">EN ATTENTE</span>';
                 else badgeStatut = '<span class="bg-red-100 text-edu-red text-[9px] font-bold px-2 py-0.5 rounded">' + statutUser.toUpperCase() + '</span>';
 
-                // --- HTML MOBILE ---
-                htmlMobile += '<div class="bg-white p-3 rounded-2xl shadow-sm border border-gray-100 cursor-pointer hover:shadow-md transition" onclick="afficherFicheEleve(' + e.id + ')">';
-                htmlMobile += '<div class="flex items-center gap-3 mb-2">';
-                htmlMobile += '<div class="w-10 h-10 rounded-full flex items-center justify-center text-white font-bold text-sm flex-shrink-0" style="background:linear-gradient(135deg,#004AAD,#2EAD5E);">' + initiale + '</div>';
-                htmlMobile += '<div class="flex-1 min-w-0"><div class="flex items-center gap-1 mb-0.5"><p class="text-xs font-bold text-gray-800 truncate">' + prenom + ' ' + nom + '</p>' + badgeStatut + '</div><p class="text-[10px] text-gray-500">' + (e.matricule || '') + ' - ' + classeNom + '</p><p class="text-[10px] text-gray-400 truncate">' + email + '</p></div></div>';
-                htmlMobile += '<div class="flex gap-2 justify-end"><button onclick="event.stopPropagation(); editerEleve(' + e.id + ')" class="bg-blue-50 text-edu-blue text-[10px] font-bold px-3 py-1 rounded-lg">Modifier</button></div></div>';
-
-                // --- HTML PC (TABLEAU) ---
-                htmlPc += '<tr class="border-b border-gray-50 hover:bg-gray-50 transition">';
-                htmlPc += '<td class="p-4"><div class="flex items-center gap-3"><div class="w-8 h-8 rounded-full flex items-center justify-center text-white font-bold text-xs" style="background:linear-gradient(135deg,#004AAD,#2EAD5E);">' + initiale + '</div><div><p class="text-sm font-bold text-gray-800">' + prenom + ' ' + nom + '</p><p class="text-[10px] text-gray-500">' + email + '</p></div></div></td>';
-                htmlPc += '<td class="p-4 text-sm font-semibold text-gray-600">' + (e.matricule || '') + '</td>';
-                htmlPc += '<td class="p-4 text-sm text-gray-600">' + classeNom + '</td>';
-                htmlPc += '<td class="p-4">' + badgeStatut + '</td>';
-                htmlPc += '<td class="p-4 text-right"><button onclick="afficherFicheEleve(' + e.id + ')" class="text-blue-600 hover:text-blue-800 text-xs font-bold mr-3">Fiche</button><button onclick="editerEleve(' + e.id + ')" class="text-gray-500 hover:text-gray-700 text-xs font-bold">Modifier</button></td>';
-                htmlPc += '</tr>';
+                html += '<div class="bg-white p-3 rounded-2xl shadow-sm border border-gray-100 cursor-pointer hover:shadow-md transition" onclick="afficherFicheEleve(' + e.id + ')">';
+                html += '<div class="flex items-center gap-3 mb-2">';
+                html += '<div class="w-10 h-10 rounded-full flex items-center justify-center text-white font-bold text-sm flex-shrink-0" style="background:linear-gradient(135deg,#004AAD,#2EAD5E);">' + initiale + '</div>';
+                html += '<div class="flex-1 min-w-0">';
+                html += '<div class="flex items-center gap-1 mb-0.5"><p class="text-xs font-bold text-gray-800 truncate">' + prenom + ' ' + nom + '</p>' + badgeStatut + '</div>';
+                html += '<p class="text-[10px] text-gray-500">' + (e.matricule || '') + ' - ' + classeNom + '</p>';
+                html += '<p class="text-[10px] text-gray-400 truncate">' + email + '</p>';
+                html += '</div></div>';
+                html += '<div class="flex gap-2 justify-end">';
+                html += '<button onclick="event.stopPropagation(); editerEleve(' + e.id + ')" class="bg-blue-50 text-edu-blue text-[10px] font-bold px-3 py-1 rounded-lg">Modifier</button>';
+                html += '<button onclick="event.stopPropagation(); supprimerEleve(' + e.id + ', ' + e.utilisateur_id + ')" class="bg-red-50 text-edu-red text-[10px] font-bold px-3 py-1 rounded-lg">Supprimer</button>';
+                html += '</div></div>';
             });
 
-            htmlMobile += '</div>';
-            htmlPc += '</tbody></table></div>';
+            // Bouton "Afficher plus"
+            if (liste.length < total && !document.getElementById('recherche-eleves').value.trim() && !document.getElementById('elv-filtre-statut').value) {
+                var restants = total - liste.length;
+                html += '<button onclick="elvChargerPlus()" id="btn-elv-plus" class="w-full bg-blue-50 text-edu-blue font-bold py-3 rounded-2xl text-xs border border-blue-100">⬇️ Afficher ' + Math.min(50, restants) + ' de plus (' + restants + ' restant' + (restants > 1 ? 's' : '') + ')</button>';
+            }
 
-            conteneur.innerHTML = htmlMobile + htmlPc;
+            conteneur.innerHTML = html;
         }
 
         async function elvChargerPlus() {
@@ -3713,45 +3539,19 @@ let elvPage = 0;         // page actuelle (0, 1, 2...)
             const naissance = document.getElementById('eleve-naissance').value;
             try {
                 if (id) {
-                    // Modification d'un élève existant
                     const { data: ea } = await supabaseClient.from('eleves').select('utilisateur_id').eq('id', id).single();
                     const upd = { prenom, nom, email };
+                    if (password) upd.mot_de_passe = await hashPassword(password);
                     await supabaseClient.from('utilisateurs').update(upd).eq('id', ea.utilisateur_id);
-                    await supabaseClient.from('eleves').update({ 
-                        classe_id: parseInt(classeId), 
-                        parent_id: parentId ? parseInt(parentId) : null, 
-                        matricule, 
-                        date_naissance: naissance || null 
-                    }).eq('id', id);
+                    await supabaseClient.from('eleves').update({ classe_id: parseInt(classeId), parent_id: parentId ? parseInt(parentId) : null, matricule, date_naissance: naissance || null }).eq('id', id);
                 } else {
-                    // Création d'un nouvel élève via notre nouvelle fonction
-                    const nouvelEleve = await creerUtilisateur({
-                        email: email, 
-                        password: password, 
-                        prenom: prenom, 
-                        nom: nom,
-                        role: 'eleve',
-                        statut: 'actif',
-                        genre: 'M',
-                        ecole_id: monEcoleId // On passe bien l'ID de l'école
-                    });
-                    
-                    // On crée sa fiche dans la table 'eleves'
-                    await supabaseClient.from('eleves').insert([{
-                        utilisateur_id: nouvelEleve.id,
-                        classe_id: parseInt(classeId),
-                        parent_id: parentId ? parseInt(parentId) : null,
-                        matricule: matricule,
-                        date_naissance: naissance || null,
-                        ecole_id: monEcoleId
-                    }]);
+                    const passwordHashe = await hashPassword(password);
+                    const { data: nu } = await supabaseClient.from('utilisateurs').insert([{ ecole_id: monEcoleId, role: 'eleve', prenom, nom, email, mot_de_passe: passwordHashe, statut: 'actif' }]).select().single();
+                    await supabaseClient.from('eleves').insert([{ utilisateur_id: nu.id, classe_id: parseInt(classeId), parent_id: parentId ? parseInt(parentId) : null, matricule, date_naissance: naissance || null, ecole_id: monEcoleId }]);
                 }
                 msg.innerText = "Enregistre !"; msg.style.color = "green";
                 setTimeout(() => afficherGestionEleves(), 1000);
-            } catch (err) { 
-                msg.innerText = "Erreur : " + err.message; 
-                msg.style.color = "red"; 
-            }
+            } catch (err) { msg.innerText = "Erreur : " + err.message; msg.style.color = "red"; }
 if (window.Cache) Cache.invalidatePattern('admin_');
         }
 
@@ -4183,19 +3983,21 @@ if (debut) q = q.gte('date_cours', debut);
                         const { data: existant } = await supabaseClient.from('utilisateurs').select('id').eq('email', l.email).maybeSingle();
                         if (existant) { echecs++; continue; }
 
-                        const nouvelEleve = await creerUtilisateur({
-                            email: l.email, password: 'eleve2024', prenom: l.prenom, nom: l.nom,
-                            role: 'eleve', statut: 'actif', genre: 'M', ecole_id: monEcoleId
-                        });
+                        const { data: nu, error: errU } = await supabaseClient.from('utilisateurs').insert([{
+                            ecole_id: monEcoleId, role: 'eleve', prenom: l.prenom, nom: l.nom,
+                            email: l.email, mot_de_passe: passwordHashe, statut: 'actif'
+                        }]).select().single();
+                        if (errU) { echecs++; continue; }
 
                         compteur++;
                         const matricule = 'ELV' + annee + String(compteur).padStart(4, '0');
 
-                        await supabaseClient.from('eleves').insert([{
-                            utilisateur_id: nouvelEleve.id, classe_id: l.classeId,
-                            parent_id: null, matricule: matricule,
-                            date_naissance: l.dateNaissance || null, ecole_id: monEcoleId
+                        const { error: errE } = await supabaseClient.from('eleves').insert([{
+                            utilisateur_id: nu.id, classe_id: l.classeId, parent_id: null,
+                            matricule: matricule, date_naissance: l.dateNaissance || null, ecole_id: monEcoleId
                         }]);
+                        if (errE) { echecs++; continue; }
+
                         reussis++;
                     } catch (e) { echecs++; }
                 }
@@ -4362,10 +4164,6 @@ async function afficherFicheEleve(eleveId) {
                 // 4. Paiements
                 const { data: paiements } = await supabaseClient.from('paiements').select('*').eq('eleve_id', eleveId).order('date_paiement', { ascending: false });
 
-const { data: documentsEleve } = await supabaseClient.from('documents_eleves')
-                .select('*')
-                .eq('eleve_id', eleveId)
-                .order('date_upload', { ascending: false });
                 // 5. Parent
                 let parent = null;
                 if (eleve.parent_id) {
@@ -4483,22 +4281,7 @@ const { data: documentsEleve } = await supabaseClient.from('documents_eleves')
                     });
                 }
                 html += '</div>';
-// Section Documents
-            html += '<div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-4 mb-3">';
-            html += '<p class="text-sm font-bold text-gray-800 mb-2">📁 Documents (' + (documentsEleve ? documentsEleve.length : 0) + ')</p>';
-            
-            if (!documentsEleve || documentsEleve.length === 0) {
-                html += '<p class="text-xs text-gray-400 italic text-center py-2">Aucun document uploadé.</p>';
-            } else {
-                documentsEleve.forEach(function(d) {
-                    var dateStr = new Date(d.date_upload).toLocaleDateString('fr-FR');
-                    html += '<div class="flex justify-between items-center py-2 border-b border-gray-100 last:border-b-0">';
-                    html += '<div class="flex items-center gap-2"><span class="text-lg">📄</span><div><p class="text-xs font-bold text-gray-800">' + echapperHtml(d.nom_document) + '</p><p class="text-[10px] text-gray-500">' + dateStr + '</p></div></div>';
-                    html += '<button onclick="window.open(\'' + d.fichier_url + '\', \'_blank\')" class="text-blue-600 text-xs font-bold">Ouvrir</button>';
-                    html += '</div>';
-                });
-            }
-            html += '</div>';
+
                 conteneur.innerHTML = html;
                 window.scrollTo(0, 0);
 
@@ -4913,7 +4696,7 @@ if (typeof empEnsTous === 'undefined' || empEnsTous.length === 0) {
                 const dim = new Date(lundi); dim.setDate(lundi.getDate() + 6);
                 debut = fmt(lundi); fin = fmt(dim);
             } else if (periode === 'mois') { debut = fmt(new Date(y, m, 1)); fin = fmt(new Date(y, m + 1, 0)); }
-            else if (periode === 'semestre') {
+            else if (periode === 'trimestre') {
                 let t1, t2;
                 if (m >= 8) { t1 = new Date(y, 8, 1); t2 = new Date(y, 11, 31); }
                 else if (m <= 2) { t1 = new Date(y, 0, 1); t2 = new Date(y, 2, 31); }
@@ -5052,7 +4835,7 @@ if (typeof empEnsTous === 'undefined' || empEnsTous.length === 0) {
             const conteneur = document.getElementById('stats-globales-contenu');
             conteneur.innerHTML = '<p class="text-gray-500 text-center py-6 text-sm">Chargement...</p>';
 
-            const semestre = parseInt(document.getElementById('stats-semestre').value);
+            const semestre = parseInt(document.getElementById('stats-trimestre').value);
 
             const { data: classes } = await supabaseClient.from('classes').select('id, nom').eq('ecole_id', monEcoleId).order('nom');
             const { data: eleves } = await supabaseClient.from('eleves').select('id, classe_id').eq('ecole_id', monEcoleId);
@@ -5185,7 +4968,7 @@ if (typeof empEnsTous === 'undefined' || empEnsTous.length === 0) {
 
             var classeId = document.getElementById('alerte-classe').value;
             var typeFiltre = document.getElementById('alerte-type').value;
-            var semestre = parseInt(document.getElementById('alerte-semestre').value);
+            var semestre = parseInt(document.getElementById('alerte-trimestre').value);
 
             // 1 seule requête pour les élèves (avec jointures)
             var q = supabaseClient
@@ -5340,7 +5123,7 @@ if (typeof empEnsTous === 'undefined' || empEnsTous.length === 0) {
             if (dateEl) dateEl.innerText = dateAffichee;
 
             const aujourdHui = maintenant.toISOString().split('T')[0];
-            const semestreActuel = maintenant.getMonth() >= 8 ? 1 : (maintenant.getMonth() <= 2 ? 2 : 3);
+            const trimestreActuel = maintenant.getMonth() >= 8 ? 1 : (maintenant.getMonth() <= 2 ? 2 : 3);
 
             const [
                 resAbsents,
@@ -5373,7 +5156,7 @@ if (typeof empEnsTous === 'undefined' || empEnsTous.length === 0) {
             // Alertes : élèves avec moyenne < 8
             let nbAlertes = 0;
             if (eleveIds.length > 0) {
-                const { data: notes } = await supabaseClient.from('notes').select('eleve_id, note, coefficient').in('eleve_id', eleveIds).eq('semestre', semestreActuel);
+                const { data: notes } = await supabaseClient.from('notes').select('eleve_id, note, coefficient').in('eleve_id', eleveIds).eq('trimestre', trimestreActuel);
                 const moyennes = {};
                 (notes || []).forEach(n => {
                     if (!moyennes[n.eleve_id]) moyennes[n.eleve_id] = { p: 0, c: 0 };
@@ -5747,32 +5530,20 @@ let pv2Page = 0;
             document.getElementById('view-paiements-v2').classList.remove('hidden');
             document.getElementById('pv2-liste').innerHTML = skeleton.lignes(6);
             document.getElementById('pv2-stats').innerHTML = '';
-            
-            try {
-                await pv2ChargerDonnees();
-                pv2RemplirSelectClasses();
-                pv2Filtrer();
-                await chargerPaiementsEnAttente(); // On charge les validations
-            } catch (err) {
-                console.error("Erreur de chargement des paiements :", err);
-                // Afficher l'erreur à l'écran pour comprendre
-                document.getElementById('pv2-liste').innerHTML = '<div class="bg-red-50 p-4 rounded-xl border border-red-200 text-red-600 text-sm font-bold">Erreur : ' + err.message + '</div>';
-                toast.error("Erreur : " + err.message);
-            }
+            await pv2ChargerDonnees();
+            pv2RemplirSelectClasses();
+            pv2Filtrer();
             window.scrollTo(0, 0);
         }
 
         async function pv2ChargerDonnees() {
-            const { data: classes, error: errC } = await supabaseClient.from('classes').select('id, nom, frais_scolarite').eq('ecole_id', monEcoleId).order('nom');
-            if (errC) throw errC;
+            const { data: classes } = await supabaseClient.from('classes').select('id, nom, frais_scolarite').eq('ecole_id', monEcoleId).order('nom');
             pv2ToutesClasses = classes || [];
 
-            const { data: eleves, error: errE } = await supabaseClient.from('eleves').select('id, matricule, classe_id, utilisateur_id, utilisateurs!utilisateur_id(prenom, nom), classes(nom, frais_scolarite)').eq('ecole_id', monEcoleId);
-            if (errE) throw errE;
+            const { data: eleves } = await supabaseClient.from('eleves').select('id, matricule, classe_id, utilisateur_id, utilisateurs!utilisateur_id(prenom, nom), classes(nom, frais_scolarite)').eq('ecole_id', monEcoleId);
             pv2TousEleves = eleves || [];
 
-            const { data: paiements, error: errP } = await supabaseClient.from('paiements').select('id, eleve_id, montant, type_paiement, statut, methode, date_paiement, preuve_url').eq('ecole_id', monEcoleId).order('date_paiement', { ascending: false });
-            if (errP) throw errP;
+            const { data: paiements } = await supabaseClient.from('paiements').select('id, eleve_id, montant, type_paiement, statut, methode, date_paiement').eq('ecole_id', monEcoleId).order('date_paiement', { ascending: false });
             pv2TousPaiements = paiements || [];
 
             pv2CalculerSoldes();
@@ -7649,104 +7420,124 @@ function retourFicheEleve() {
         }
 // ════════════ FICHE CLASSE (ADMIN) ════════════
         // ════════════ FICHE CLASSE (ADMIN) ════════════
-        var ongletFicheClasseActif = 'vue';
-        var dataFicheClasse = {};
-
         async function afficherFicheClasse(classeId) {
             hideAllViews();
             document.getElementById('view-fiche-classe').classList.remove('hidden');
             const conteneur = document.getElementById('fiche-classe-contenu');
-            conteneur.innerHTML = '<p class="text-center text-gray-500 py-6">Chargement...</p>';
+            conteneur.innerHTML = '<p class="text-center text-gray-500 py-6">Chargement de la fiche...</p>';
 
+            // 1. Infos de la classe
             const { data: classe } = await supabaseClient.from('classes').select('*').eq('id', classeId).single();
-            if (!classe) return;
+            if (!classe) { conteneur.innerHTML = '<p class="text-red-500">Classe introuvable.</p>'; return; }
+
+            // 2. Élèves de la classe (CORRIGÉ : plus de .order('nom'))
+            const { data: eleves, error: errEleves } = await supabaseClient
+                .from('eleves')
+                .select('id, matricule, utilisateurs!utilisateur_id(prenom, nom)')
+                .eq('classe_id', classeId);
             
-            // ✅ CORRECTION 1 : On enlève le .order('nom') qui causait le bug
-            const { data: eleves } = await supabaseClient.from('eleves').select('id, matricule, utilisateurs!utilisateur_id(prenom, nom)').eq('classe_id', classeId);
-            const { data: affs } = await supabaseClient.from('affectations').select('matiere, enseignants!inner(utilisateurs!utilisateur_id(prenom, nom))').eq('classe_id', classeId);
-            
-            let moyClasse = 0;
+            if (errEleves) console.error("Erreur chargement élèves:", errEleves);
+
+            // On trie les élèves par nom de famille en JavaScript
+            var elevesTries = [];
             if (eleves && eleves.length > 0) {
-                const { data: notes } = await supabaseClient.from('notes').select('note, coefficient').in('eleve_id', eleves.map(e => e.id));
+                elevesTries = eleves.sort((a, b) => {
+                    const nomA = a.utilisateurs ? (a.utilisateurs.nom || '') : '';
+                    const nomB = b.utilisateurs ? (b.utilisateurs.nom || '') : '';
+                    return nomA.localeCompare(nomB);
+                });
+            }
+            
+            // 3. Profs de la classe (via affectations)
+            const { data: affs } = await supabaseClient.from('affectations').select('matiere, enseignants!inner(utilisateurs!utilisateur_id(prenom, nom))').eq('classe_id', classeId);
+            const profs = affs || [];
+
+            // 4. Calcul de la moyenne de la classe
+            let moyClasse = 0;
+            if (elevesTries.length > 0) {
+                const eleveIds = elevesTries.map(e => e.id);
+                const { data: notes } = await supabaseClient.from('notes').select('note, coefficient').in('eleve_id', eleveIds);
                 if (notes && notes.length > 0) {
-                    let tp = 0, tc = 0; notes.forEach(n => { tp += parseFloat(n.note) * (n.coefficient || 1); tc += (n.coefficient || 1); });
-                    if (tc > 0) moyClasse = tp / tc;
+                    let tp = 0, tc = 0;
+                    notes.forEach(n => { tp += parseFloat(n.note) * (n.coefficient || 1); tc += (n.coefficient || 1); });
+                    if (tc > 0) { moyClasse = tp / tc; }
                 }
             }
 
-            dataFicheClasse = { classe, eleves: eleves || [], profs: affs || [], moyClasse };
-            ongletFicheClasseActif = 'vue';
-            rendreFicheClasse();
-            window.scrollTo(0, 0);
-        }
-
-        function changerOngletFicheClasse(onglet) {
-            ongletFicheClasseActif = onglet;
-            rendreFicheClasse();
-        }
-
-        function rendreFicheClasse() {
-            const c = document.getElementById('fiche-classe-contenu');
-            const d = dataFicheClasse;
-            
             let html = '';
-            html += `<div class="bg-gradient-to-br from-indigo-600 to-purple-700 text-white rounded-t-2xl shadow-lg p-6 pb-2">
-                <div class="flex items-center gap-3 mb-4">
+
+            // Bloc En-tête
+            html += `<div class="bg-gradient-to-br from-indigo-600 to-purple-700 text-white rounded-2xl shadow-lg p-5 mb-4">
+                <div class="flex items-center gap-3 mb-3">
                     <div class="w-14 h-14 bg-white bg-opacity-20 rounded-full flex items-center justify-center text-3xl">🏫</div>
-                    <div class="flex-1"><h2 class="text-2xl font-extrabold">${d.classe.nom}</h2><p class="text-sm opacity-90">Niveau : ${d.classe.niveau || 'Non défini'} • Frais : ${(d.classe.frais_scolarite || 0).toLocaleString('fr-FR')} FCFA</p></div>
+                    <div class="flex-1">
+                        <h2 class="text-xl font-extrabold">${classe.nom}</h2>
+                        <p class="text-xs opacity-90">Niveau : ${classe.niveau || 'Non défini'}</p>
+                        <p class="text-xs opacity-90">Frais : ${(classe.frais_scolarite || 0).toLocaleString('fr-FR')} FCFA</p>
+                    </div>
+                </div>
+                <div class="grid grid-cols-3 gap-2 text-center">
+                    <div class="bg-white bg-opacity-20 rounded-xl p-2">
+                        <p class="text-[9px] uppercase opacity-80">Élèves</p>
+                        <p class="text-lg font-bold">${elevesTries.length}</p>
+                    </div>
+                    <div class="bg-white bg-opacity-20 rounded-xl p-2">
+                        <p class="text-[9px] uppercase opacity-80">Moyenne</p>
+                        <p class="text-lg font-bold">${moyClasse > 0 ? moyClasse.toFixed(2) : '--'}</p>
+                    </div>
+                    <div class="bg-white bg-opacity-20 rounded-xl p-2">
+                        <p class="text-[9px] uppercase opacity-80">Profs</p>
+                        <p class="text-lg font-bold">${profs.length}</p>
+                    </div>
                 </div>
             </div>`;
 
-            html += `<div class="flex bg-white dark:bg-slate-800 border-b border-gray-200 dark:border-gray-700 px-4 gap-6">
-                <button onclick="changerOngletFicheClasse('vue')" class="py-3 text-sm font-bold border-b-2 ${ongletFicheClasseActif === 'vue' ? 'border-indigo-600 text-indigo-600' : 'border-transparent text-gray-500'}">Vue d'ensemble</button>
-                <button onclick="changerOngletFicheClasse('eleves')" class="py-3 text-sm font-bold border-b-2 ${ongletFicheClasseActif === 'eleves' ? 'border-indigo-600 text-indigo-600' : 'border-transparent text-gray-500'}">Élèves (${d.eleves.length})</button>
-                <button onclick="changerOngletFicheClasse('equipe')" class="py-3 text-sm font-bold border-b-2 ${ongletFicheClasseActif === 'equipe' ? 'border-indigo-600 text-indigo-600' : 'border-transparent text-gray-500'}">Équipe (${d.profs.length})</button>
-            </div>`;
-
-            html += `<div class="bg-white dark:bg-slate-800 rounded-b-2xl shadow-sm border border-t-0 border-gray-100 dark:border-gray-700 p-6 mb-4 min-h-[300px]">`;
-
-            if (ongletFicheClasseActif === 'vue') {
-                // ✅ CORRECTION 2 : On utilise des couleurs qui s'adaptent au mode sombre
-                html += `<div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
-                    <div style="background: rgba(99, 102, 241, 0.1); padding: 16px; border-radius: 12px; text-align: center; border: 1px solid rgba(99, 102, 241, 0.2);">
-                        <p style="font-size: 10px; color: #6366f1; font-weight: 800; text-transform: uppercase;">Élèves</p>
-                        <p style="font-size: 28px; font-weight: 900; color: #6366f1; margin: 0;">${d.eleves.length}</p>
-                    </div>
-                    <div style="background: rgba(16, 185, 129, 0.1); padding: 16px; border-radius: 12px; text-align: center; border: 1px solid rgba(16, 185, 129, 0.2);">
-                        <p style="font-size: 10px; color: #10b981; font-weight: 800; text-transform: uppercase;">Moyenne</p>
-                        <p style="font-size: 28px; font-weight: 900; color: #10b981; margin: 0;">${d.moyClasse > 0 ? d.moyClasse.toFixed(2) : '--'}</p>
-                    </div>
-                    <div style="background: rgba(139, 92, 246, 0.1); padding: 16px; border-radius: 12px; text-align: center; border: 1px solid rgba(139, 92, 246, 0.2);">
-                        <p style="font-size: 10px; color: #8b5cf6; font-weight: 800; text-transform: uppercase;">Profs</p>
-                        <p style="font-size: 28px; font-weight: 900; color: #8b5cf6; margin: 0;">${d.profs.length}</p>
-                    </div>
-                </div>
-                <div class="flex gap-2">
-                    <button onclick="afficherEmploiClasse(${d.classe.id}, '${d.classe.nom.replace(/'/g, "\\'")}')" class="bg-blue-50 text-edu-blue font-bold py-3 rounded-xl text-xs flex-1 dark:bg-blue-900 dark:text-blue-200">📅 Emploi du temps</button>
-                    <button onclick="editerClasse(${d.classe.id})" class="bg-gray-100 text-gray-700 font-bold py-3 rounded-xl text-xs flex-1 dark:bg-slate-700 dark:text-slate-200">✏️ Modifier</button>
-                </div>`;
-            } 
-            else if (ongletFicheClasseActif === 'eleves') {
-                html += `<div class="space-y-2">`;
-                if (d.eleves.length === 0) html += `<p class="text-xs text-gray-400 italic">Aucun élève dans cette classe.</p>`;
-                d.eleves.forEach(e => {
-                    const prenom = e.utilisateurs ? e.utilisateurs.prenom : '?'; const nom = e.utilisateurs ? e.utilisateurs.nom : '?';
-                    html += `<div onclick="afficherFicheEleve(${e.id})" class="flex justify-between items-center p-3 border border-gray-100 dark:border-gray-700 rounded-xl hover:bg-gray-50 dark:hover:bg-slate-700 cursor-pointer"><div><p class="text-sm font-bold text-gray-800 dark:text-gray-100">${prenom} ${nom}</p><p class="text-[10px] text-gray-500">${e.matricule}</p></div><span class="text-gray-400">›</span></div>`;
-                });
-                html += `</div>`;
-            }
-            else if (ongletFicheClasseActif === 'equipe') {
-                html += `<div class="space-y-2">`;
-                if (d.profs.length === 0) html += `<p class="text-xs text-gray-400 italic">Aucun professeur affecté.</p>`;
-                d.profs.forEach(p => {
+            // Bloc Équipe pédagogique
+            html += `<div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-4 mb-4">
+                <p class="text-sm font-bold text-gray-800 mb-3">👨🏾‍🏫 Équipe pédagogique</p>`;
+            if (profs.length === 0) {
+                html += `<p class="text-xs text-gray-400 italic">Aucun professeur affecté à cette classe.</p>`;
+            } else {
+                profs.forEach(p => {
                     const nomProf = p.enseignants && p.enseignants.utilisateurs ? p.enseignants.utilisateurs.prenom + ' ' + p.enseignants.utilisateurs.nom : '?';
-                    html += `<div class="flex justify-between items-center p-3 border border-gray-100 dark:border-gray-700 rounded-xl"><p class="text-sm font-bold text-gray-800 dark:text-gray-100">${nomProf}</p><span class="text-xs bg-blue-50 text-edu-blue font-bold px-2 py-1 rounded dark:bg-blue-900 dark:text-blue-200">${p.matiere}</span></div>`;
+                    html += `<div class="flex justify-between items-center py-2 border-b border-gray-100 last:border-b-0">
+                        <span class="text-xs font-semibold text-gray-700">${nomProf}</span>
+                        <span class="text-[10px] bg-blue-50 text-edu-blue font-bold px-2 py-1 rounded">${p.matiere}</span>
+                    </div>`;
                 });
-                html += `</div>`;
             }
-
             html += `</div>`;
-            c.innerHTML = html;
+
+            // Bloc Liste des élèves
+            html += `<div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-4 mb-4">
+                <p class="text-sm font-bold text-gray-800 mb-3">🎓 Liste des élèves (${elevesTries.length})</p>`;
+            if (elevesTries.length === 0) {
+                html += `<p class="text-xs text-gray-400 italic">Aucun élève dans cette classe.</p>`;
+            } else {
+                elevesTries.forEach(e => {
+                    const prenom = e.utilisateurs ? e.utilisateurs.prenom : '?';
+                    const nom = e.utilisateurs ? e.utilisateurs.nom : '?';
+                    const initiale = prenom.charAt(0).toUpperCase();
+                    html += `<div onclick="afficherFicheEleve(${e.id})" class="flex items-center gap-3 py-2 border-b border-gray-100 last:border-b-0 cursor-pointer hover:bg-gray-50 rounded px-2 transition">
+                        <div class="w-8 h-8 rounded-full bg-blue-100 text-blue-700 font-bold flex items-center justify-center text-xs flex-shrink-0">${initiale}</div>
+                        <div class="flex-1 min-w-0">
+                            <p class="text-xs font-bold text-gray-800 truncate">${prenom} ${nom}</p>
+                            <p class="text-[10px] text-gray-500">${e.matricule || ''}</p>
+                        </div>
+                        <span class="text-gray-400">›</span>
+                    </div>`;
+                });
+            }
+            html += `</div>`;
+
+            // Boutons d'action
+            html += `<div class="grid grid-cols-2 gap-2">
+                <button onclick="afficherEmploiClasse(${classeId}, '${classe.nom.replace(/'/g, "\\'")}')" class="bg-blue-50 text-edu-blue font-bold py-3 rounded-xl text-xs">📅 Emploi du temps</button>
+                <button onclick="editerClasse(${classeId})" class="bg-gray-100 text-gray-700 font-bold py-3 rounded-xl text-xs">✏️ Modifier la classe</button>
+            </div>`;
+
+            conteneur.innerHTML = html;
+            window.scrollTo(0, 0);
         }
 // ════════════ FICHE ENSEIGNANT (ADMIN) ════════════
         async function afficherFicheEnseignant(ensId, userId) {
@@ -7850,285 +7641,11 @@ function retourFicheEleve() {
             conteneur.innerHTML = html;
             window.scrollTo(0, 0);
         }
-
-async function testerBilanParent() {
-            toast.info("Génération du bilan en cours...");
-            try {
-                // On appelle send-push (qui marche !) avec l'action spéciale 'bilan_hebdomadaire'
-                const { data, error } = await supabaseClient.functions.invoke('send-push', {
-                    body: { action: 'bilan_hebdomadaire' }
-                });
-
-                if (error) throw error;
-                toast.success("Bilan envoyé à " + data.messagesEnvoyes + " parent(s) !");
-            } catch (err) {
-                alert("Erreur : " + err.message);
-            }
-        }
-// ════════════ HORLOGE PC ════════════
-function majHorloge() {
-    var elHeure = document.getElementById('heure-pc');
-    var elDate = document.getElementById('date-pc');
-    if (!elHeure || !elDate) return;
-    
-    var now = new Date();
-    elHeure.innerText = now.toLocaleTimeString('fr-FR');
-    var options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
-    elDate.innerText = now.toLocaleDateString('fr-FR', options);
+        async function seDeconnecter() { 
+    await supabaseClient.auth.signOut(); // Détruit le JWT de manière sécurisée
+    sessionStorage.removeItem('eduLinkUser'); 
+    window.location.href = 'index.html'; 
 }
-setInterval(majHorloge, 1000);
-majHorloge();
-// ════════════ VALIDATION DES PAIEMENTS (ADMIN) ════════════
-        async function chargerPaiementsEnAttente() {
-            var conteneur = document.getElementById('pv2-attente-validation');
-            if (!conteneur) return;
-
-            var res = await supabaseClient.from('paiements')
-                .select('*, eleves!inner(matricule, utilisateurs!utilisateur_id(prenom, nom), classes(nom))')
-                .eq('ecole_id', monEcoleId)
-                .eq('statut', 'en_attente')
-                .order('date_paiement', { ascending: false });
-
-            var liste = res.data || [];
-            if (liste.length === 0) { conteneur.innerHTML = ''; return; }
-
-            var html = '<p class="text-sm font-bold text-orange-600 mb-2">⚠️ ' + liste.length + ' paiement(s) à valider</p>';
-            
-            liste.forEach(function(p) {
-                var eleveNom = p.eleves && p.eleves.utilisateurs ? p.eleves.utilisateurs.prenom + ' ' + p.eleves.utilisateurs.nom : '?';
-                html += '<div class="bg-orange-50 border border-orange-200 p-3 rounded-xl mb-2 shadow-sm">';
-                html += '<div class="flex justify-between items-center mb-2">';
-                html += '<div><p class="text-xs font-bold text-gray-800">' + eleveNom + '</p><p class="text-[10px] text-gray-600">' + parseFloat(p.montant).toLocaleString('fr-FR') + ' FCFA via ' + p.methode + '</p></div>';
-                if (p.preuve_url) {
-                    html += '<button onclick="ouvrirRecuParId(' + p.id + ')" class="bg-white text-edu-blue text-[10px] font-bold px-2 py-1 rounded border border-blue-200">Voir le reçu</button>';
-                }
-async function ouvrirRecuParId(paiementId) {
-            var res = await supabaseClient.from('paiements').select('preuve_url').eq('id', paiementId).single();
-            
-            if (res.data && res.data.preuve_url) {
-                var url = res.data.preuve_url;
-                
-                // 🚨 CORRECTION ICI : On nettoie l'URL si elle est mal formée
-                // Si l'URL commence par /, on l'enlève
-                if (url.startsWith('/')) url = url.substring(1);
-                
-                // Si l'URL ne commence pas par http, on ajoute le domaine R2
-                if (!url.startsWith('http')) {
-                    url = 'https://pub-a2366ac592594708a7ab9e2194a86022.r2.dev/' + url;
-                }
-                
-                // Si l'URL contient le nom du bucket en double (ex: recus/recus/), on le corrige
-                url = url.replace('/recus/recus/', '/recus/');
-
-                afficherRecu(url);
-            } else {
-                alert("⚠️ Aucun reçu n'a été trouvé pour ce paiement.");
-            }
-        }
-                html += '</div>';
-                html += '<div class="flex gap-2">';
-                html += '<button onclick="validerPaiement(' + p.id + ')" class="flex-1 bg-edu-green text-white text-[10px] font-bold py-2 rounded-lg">✅ Valider</button>';
-                html += '<button onclick="refuserPaiement(' + p.id + ')" class="flex-1 bg-white text-red-500 border border-red-200 text-[10px] font-bold py-2 rounded-lg">❌ Refuser</button>';
-                html += '</div></div>';
-            });
-            conteneur.innerHTML = html;
-        }
-
-        async function validerPaiement(id) {
-            if (!confirm("Confirmer que vous avez bien reçu cet argent ?")) return;
-            await supabaseClient.from('paiements').update({ statut: 'paye' }).eq('id', id);
-            toast.success("Paiement validé !");
-            chargerPaiementsEnAttente();
-
-async function ouvrirRecuParId(paiementId) {
-            // On va chercher l'URL propre dans la base de données
-            var res = await supabaseClient.from('paiements').select('preuve_url').eq('id', paiementId).single();
-            
-            if (res.data && res.data.preuve_url) {
-                var url = res.data.preuve_url;
-                // On s'assure que l'URL est absolue
-                if (!url.startsWith('http')) {
-                    url = 'https://pub-a2366ac592594708a7ab9e2194a86022.r2.dev/' + url;
-                }
-                afficherRecu(url);
-            } else {
-                alert("⚠️ Aucun reçu n'a été trouvé pour ce paiement.");
-            }
-        }
-
-        function afficherRecu(url) {
-            var modal = document.getElementById('modal-recu');
-            var img = document.getElementById('image-recu');
-            
-            modal.style.display = 'flex';
-            img.src = url;
-            
-            // Si l'image ne charge pas, on affiche une erreur
-            img.onerror = function() {
-                img.style.background = "#fee2e2";
-                img.style.padding = "20px";
-                img.style.color = "#991b1b";
-                img.style.fontSize = "14px";
-                img.style.textAlign = "center";
-                img.style.width = "300px";
-                img.style.height = "100px";
-                img.alt = "Erreur 404 : L'image n'existe pas à cette adresse.";
-            };
-            
-            img.onload = function() {
-                img.style.background = "transparent";
-                img.style.padding = "0";
-                img.style.width = "auto";
-                img.style.height = "auto";
-            };
-        }
-            pv2ChargerDonnees(); // Rafraîchir les stats
-        }
-
-        async function refuserPaiement(id) {
-            if (!confirm("Refuser ce paiement ? (Le parent devra recommencer)")) return;
-            await supabaseClient.from('paiements').update({ statut: 'echoue' }).eq('id', id);
-            toast.error("Paiement refusé.");
-            chargerPaiementsEnAttente();
-        }
-// ════════════ ARCHIVES (ADMIN) ════════════
-        async function afficherDocumentsAdmin() {
-            hideAllViews();
-            document.getElementById('view-documents-admin').classList.remove('hidden');
-            chargerDocsAdmin();
-            window.scrollTo(0, 0);
-        }
-
-        async function chargerDocsAdmin() {
-            var conteneur = document.getElementById('liste-docs-admin');
-            conteneur.innerHTML = '<p class="text-center text-gray-500 text-sm mt-4">Chargement...</p>';
-
-            var res = await supabaseClient.from('documents')
-                .select('*, eleves!inner(matricule, utilisateurs!utilisateur_id(prenom, nom))')
-                .eq('ecole_id', monEcoleId)
-                .eq('type', 'archive')
-                .order('date_creation', { ascending: false });
-
-            var docs = res.data || [];
-            if (docs.length === 0) {
-                conteneur.innerHTML = '<p class="text-xs text-gray-400 italic text-center mt-4">Aucune archive générée pour le moment.</p>';
-                return;
-            }
-
-            var html = '';
-            docs.forEach(d => {
-                var eleveNom = d.eleves && d.eleves.utilisateurs ? d.eleves.utilisateurs.prenom + ' ' + d.eleves.utilisateurs.nom : '?';
-                
-                html += '<div class="card-pro" style="padding: 14px; margin-bottom: 10px;">';
-                html += '<div class="flex justify-between items-start mb-2"><div><p class="text-sm font-bold text-gray-800">' + echapperHtml(d.titre) + '</p><p class="text-[10px] text-gray-500">👤 ' + eleveNom + '</p></div>';
-                html += '<span class="bg-gray-100 text-gray-600 text-[9px] font-bold px-2 py-0.5 rounded">' + (d.annee_scolaire || 'N/A') + '</span></div>';
-                
-                if (d.fichier_url) {
-                    html += '<button onclick="ouvrirFichierSecurise(\'' + d.fichier_url + '\', \'' + (d.titre || 'Archive').replace(/'/g, "\\'") + '\')" class="w-full bg-blue-50 text-edu-blue font-bold py-2 rounded-lg text-xs mb-2">👁️ Voir le fichier</button>';
-                }
-                html += '</div>';
-            });
-            conteneur.innerHTML = html;
-        }
-async function ouvrirFichierSecurise(url, nomFichier) {
-            if (!url) { toast.warning("Aucun fichier disponible."); return; }
-            
-            toast.info("Préparation du fichier...");
-
-            try {
-                // 1. S'assurer que le fichier a bien l'extension .pdf
-                var nomFinal = (nomFichier || 'document');
-                if (!nomFinal.toLowerCase().endsWith('.pdf')) {
-                    nomFinal += '.pdf';
-                }
-
-                // 2. Télécharger le fichier
-                var response = await fetch(url);
-                if (!response.ok) throw new Error("Fichier inaccessible");
-                var blob = await response.blob();
-                
-                // 3. FORCER le type MIME en PDF pour iOS
-                var fichier = new File([blob], nomFinal, { type: 'application/pdf' });
-
-                // 4. Partage natif iOS
-                if (navigator.canShare && navigator.canShare({ files: [fichier] })) {
-                    await navigator.share({ files: [fichier], title: nomFinal });
-                    return;
-                }
-
-                // 5. Fallback PC : ouverture directe
-                var urlBlob = URL.createObjectURL(fichier);
-                window.open(urlBlob, '_blank');
-                setTimeout(function() { URL.revokeObjectURL(urlBlob); }, 60000);
-
-            } catch (err) {
-                console.error(err);
-                window.open(url, '_blank');
-            }
-        }
-// ════════════ JUSTIFICATIONS (ADMIN) ════════════
-        async function afficherJustificationsAdmin() {
-            hideAllViews();
-            document.getElementById('view-justifications-admin').classList.remove('hidden');
-            var conteneur = document.getElementById('liste-justifications-admin');
-            conteneur.innerHTML = '<p class="text-center text-gray-500 text-sm mt-4">Chargement...</p>';
-
-            var res = await supabaseClient.from('absences')
-                .select('*, eleves!inner(matricule, utilisateurs!utilisateur_id(prenom, nom), classes(nom))')
-                .eq('ecole_id', monEcoleId)
-                .eq('statut_justification', 'en_attente')
-                .order('date_absence', { ascending: false });
-
-            var absences = res.data || [];
-            if (absences.length === 0) {
-                conteneur.innerHTML = '<div class="bg-white p-8 rounded-2xl shadow-sm text-center"><div class="text-5xl mb-2">🎉</div><p class="text-gray-500 text-sm">Aucune justification en attente.</p></div>';
-                return;
-            }
-
-            var html = '';
-            absences.forEach(a => {
-                var eleveNom = a.eleves && a.eleves.utilisateurs ? a.eleves.utilisateurs.prenom + ' ' + a.eleves.utilisateurs.nom : '?';
-                var classeNom = a.eleves && a.eleves.classes ? a.eleves.classes.nom : '';
-                var dateStr = new Date(a.date_absence).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
-
-                html += '<div class="card-pro" style="padding: 14px; margin-bottom: 10px; border-left: 4px solid #F59E0B;">';
-                html += '<div class="mb-2"><p class="text-sm font-bold text-gray-800">' + eleveNom + ' (' + classeNom + ')</p><p class="text-[10px] text-gray-500">Absence du ' + dateStr + ' en ' + (a.matiere || 'Cours') + '</p></div>';
-                html += '<div class="bg-orange-50 p-3 rounded-xl mb-3"><p class="text-[10px] font-bold text-orange-700 mb-1">Motif invoqué par le parent :</p><p class="text-xs text-gray-700">' + echapperHtml(a.motif || 'Aucun motif') + '</p></div>';
-                
-                if (a.preuve_url) {
-                    html += '<button onclick="ouvrirFichierSecurise(\'' + a.preuve_url + '\', \'Justificatif\')" class="w-full bg-white border border-blue-200 text-edu-blue font-bold py-2 rounded-lg text-xs mb-2">👁️ Voir le justificatif</button>';
-                }
-
-                html += '<div class="flex gap-2">';
-                html += '<button onclick="validerJustification(' + a.id + ', \'validee\')" class="flex-1 bg-edu-green text-white font-bold py-2 rounded-lg text-xs">✅ Valider</button>';
-                html += '<button onclick="validerJustification(' + a.id + ', \'refusee\')" class="flex-1 bg-red-50 text-red-500 border border-red-200 font-bold py-2 rounded-lg text-xs">❌ Refuser</button>';
-                html += '</div></div>';
-            });
-            conteneur.innerHTML = html;
-            window.scrollTo(0, 0);
-        }
-
-        async function validerJustification(absenceId, statut) {
-            var estValide = statut === 'validee';
-            if (!confirm("Confirmer : " + (estValide ? "Accepter" : "Refuser") + " cette justification ?")) return;
-
-            var updateData = {
-                statut_justification: statut,
-                justifiee: estValide // Si on valide, on passe justifiee à true
-            };
-
-            var res = await supabaseClient.from('absences').update(updateData).eq('id', absenceId);
-            if (res.error) { toast.error(res.error.message); return; }
-
-            toast.success("Justification " + (estValide ? "validée" : "refusée") + " !");
-            afficherJustificationsAdmin();
-        }
-async function seDeconnecter() { 
-            await supabaseClient.auth.signOut(); // Détruit le JWT Supabase
-            localStorage.removeItem('eduLinkUser'); // Nettoie le profil local
-            sessionStorage.removeItem('eduLinkUser'); // Nettoie l'ancien système
-            window.location.href = 'index.html'; 
-        }
     </script>
 <script src="ripple.js"></script>
 <script src="toast.js"></script>
@@ -8142,13 +7659,5 @@ async function seDeconnecter() {
 <script src="image-utils.js"></script>
 <script src="storage.js"></script>
 <script src="layout-pc.js"></script>
-<script src="auth.js"></script>
-<!-- MODAL POUR AFFICHER LE REÇU -->
-<div id="modal-recu" style="display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.9); z-index: 99999; align-items: center; justify-content: center; padding: 20px;">
-    <div style="position: relative; max-width: 100%; max-height: 100%;">
-        <button onclick="document.getElementById('modal-recu').style.display='none'" style="position: absolute; top: -40px; right: 0; background: white; border: none; width: 32px; height: 32px; border-radius: 50%; font-size: 20px; font-weight: bold; cursor: pointer; color: black;">&times;</button>
-        <img id="image-recu" src="" alt="Reçu" style="max-width: 100%; max-height: 80vh; border-radius: 12px; object-fit: contain;">
-    </div>
-</div>
 </body>
 </html>
